@@ -25,3 +25,9 @@
 2026-12-04 experiment | multi-device-sync | log.md union 병합과 install.py --sync 로 기기 2대의 기록이 충돌 없이 합쳐진다 | 2027-01-04 | 두 번째 기기에서 --sync 성공 1회 이상이고 병합 충돌 0건이면 유지 | .gitattributes 의 log.md 줄을 지운다
 2026-12-04 verify | 안 | 주장 8 | 틀림 4 | 확인 못 함 0
 2026-12-04 requested | yt-Be5b6D1IoLI | https://www.youtube.com/watch?v=Be5b6D1IoLI
+2026-12-04 ingested | web-claude-code-harness-audit | 2026-12-03_anthropic_harness-audit | 카드 1장 | 피드 확인에서 나온 항목. Aside 없이 Claude Code 2.1.335 에 든 안내서를 직접 가져옴. HTML 없음
+2026-12-04 verified | web-claude-code-harness-audit | 별도 세션(ref-verifier)이 카드와 노트의 주장 35개를 원문과 대조 | 틀림 6건을 고침. 영어 인용과 숫자는 모두 맞았고 한국어 서술 6곳이 원문보다 좁거나 넓었음
+2026-12-04 feed-check | 새 항목 18 | 없음
+2026-12-04 experiment-note | weekly-feed-check | 마지막 feed-check 가 7일을 넘으면 알리는 장치를 더함: 저장소의 SessionStart hook, /ref 와 /plan-check 의 마지막 단계, 사용자 설정의 SessionStart hook(Mac 1대). 유지 기준과 종료일은 그대로. 되돌릴 때는 .claude/settings.json 과 두 skill 의 마지막 단계, check_feeds.py 의 --due 를 지운다
+2026-12-04 ingested | yt-Be5b6D1IoLI | 2026-09-26_svdev_ai-code-review | 카드 0장. 같은 영상의 둘째 Aside 결과물(HTML, PDF, 메타데이터, 자막)을 원천 폴더에 더하고 노트 1개와 카드 2장을 보강 | 링크 225, 이미지 18. Aside 가 보고한 수는 받지 못함
+2026-12-04 verified | yt-Be5b6D1IoLI | 별도 세션(ref-verifier)이 보탠 줄의 주장 35개를 스크린샷 3장과 자막에 대조 | 틀림 4건을 고침. 숫자, 구간, 타임스탬프, 해시는 맞았고 자막 인용 2곳, 해석 귀속 1곳, 화면 위치 1곳이 틀렸음
