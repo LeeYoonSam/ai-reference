@@ -189,7 +189,7 @@ When the same card appears twice in a comparison that the plain prompt won or ti
    python3 scripts/update_docs.py --check
    ```
 
-4. Link `raw/` to a folder inside your cloud drive. Run `python3 scripts/install.py --raw <folder>`. If `raw/` already holds files, the script does not link it and shows the command that moves them. Move the files with that command, then run the script again. Notes still read correctly without `raw/`, but images do not show and you cannot check a card against its source.
+4. You do not have to prepare `raw/`. A source stays only on the machine that brought it in. The skills and the notes still work without `raw/`. Note images do not show. To check a card against its source again, open the source link on the card.
 5. Open a new Claude Code session in any project and type `/ref` or `/plan-check`. Use `/aside` only in a session opened in this repository folder.
 
 You can clone to any path. `/ref` finds the repository that holds its own file.
@@ -201,13 +201,13 @@ The install script creates three links: `~/.claude/skills/ref`, `~/.claude/skill
 ```bash
 python3 scripts/install.py --check          # show the state
 python3 scripts/install.py --sync           # commit log.md only, then pull and push
-python3 scripts/install.py --raw <folder>   # link raw/ to a cloud drive folder
+python3 scripts/install.py --raw <folder>   # optional: link raw/ to a cloud drive folder
 python3 scripts/install.py --remove         # delete the links
 ```
 
 The skills and the agent add usage lines to `log.md` and do not commit. Run `--sync` before and after you change machines. Git keeps the lines from both machines. `--sync` does not commit changes to cards or docs.
 
-This is confirmed on macOS. Windows is not supported. `--sync` between two real machines and a `raw/` link on a cloud drive are not tested yet.
+This is confirmed on macOS. Windows is not supported. Use `--raw` only when you need the source files on every machine. If `raw/` already holds files, the script does not link it and shows the command that moves them. `--sync` between two real machines and the `--raw` link are not tested yet.
 
 ## Usage
 

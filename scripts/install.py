@@ -4,7 +4,7 @@
 사용법:
     python3 scripts/install.py                 # 설치. 여러 번 실행해도 결과가 같다.
     python3 scripts/install.py --check         # 상태만 확인한다. 아무것도 바꾸지 않는다.
-    python3 scripts/install.py --raw <폴더>    # raw/ 를 클라우드 드라이브 안의 폴더로 연결한다.
+    python3 scripts/install.py --raw <폴더>    # 선택 사항. raw/ 를 클라우드 드라이브 안의 폴더로 연결한다.
     python3 scripts/install.py --sync          # log.md 만 커밋하고, pull 하고, push 한다.
     python3 scripts/install.py --remove        # 이 스크립트가 만든 링크를 지운다.
 
@@ -48,9 +48,9 @@ def check() -> int:
     if RAW.is_symlink():
         print(f"raw/: linked to {RAW.resolve()}")
     elif RAW.is_dir():
-        print("raw/: a local folder on this machine only. Other machines cannot verify cards against it. Use --raw <folder> to link a synced folder.")
+        print("raw/: a local folder. It holds the sources that this machine brought in. This is the normal state.")
     else:
-        print("raw/: missing. Use --raw <folder> to link the synced folder.")
+        print("raw/: none on this machine. /ref, /plan-check and ref-verifier do not need it. To check a card again, open its source link.")
     pending = git("status", "--porcelain", "--", "log.md").stdout.strip()
     print(f"log.md: {'has lines that are not committed. Run --sync.' if pending else 'committed'}")
     return 0 if all_linked() and hooks == ".githooks" else 1

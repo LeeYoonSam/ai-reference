@@ -189,7 +189,7 @@ sequenceDiagram
    python3 scripts/update_docs.py --check
    ```
 
-4. `raw/` 를 클라우드 드라이브 안의 폴더로 연결한다. `python3 scripts/install.py --raw <폴더>` 를 실행한다. `raw/` 에 파일이 이미 있으면 스크립트는 연결하지 않고 옮기는 명령을 보여 준다. 그 명령으로 파일을 옮긴 뒤 다시 실행한다. `raw/` 가 없어도 노트의 글은 읽힌다. 이미지는 보이지 않고, 카드를 원문과 대조할 수 없다.
+4. `raw/` 는 준비하지 않아도 된다. 원천은 가져온 기기에만 남는다. `raw/` 가 없어도 skill 과 노트의 글은 그대로 동작한다. 노트의 이미지는 보이지 않는다. 카드를 원문과 다시 대조할 때는 카드의 원문 링크를 연다.
 5. 아무 프로젝트에서나 Claude Code 새 세션을 열고 `/ref` 나 `/plan-check` 를 입력한다. `/aside` 는 이 저장소 폴더에서 연 세션에서만 쓴다.
 
 clone 경로는 어디든 된다. `/ref` 는 자기 파일이 들어 있는 저장소를 스스로 찾는다.
@@ -201,13 +201,13 @@ clone 경로는 어디든 된다. `/ref` 는 자기 파일이 들어 있는 저�
 ```bash
 python3 scripts/install.py --check        # 상태 확인
 python3 scripts/install.py --sync         # log.md 만 커밋하고 pull, push
-python3 scripts/install.py --raw <폴더>   # raw/ 를 클라우드 드라이브 폴더로 연결
+python3 scripts/install.py --raw <폴더>   # 선택 사항. raw/ 를 클라우드 드라이브 폴더로 연결
 python3 scripts/install.py --remove       # 링크 삭제
 ```
 
 skill 과 에이전트는 `log.md` 에 사용 기록을 더하고 커밋하지 않는다. 기기를 바꾸기 전과 후에 `--sync` 를 실행한다. git 이 두 기기의 줄을 모두 살린다. `--sync` 는 카드와 문서의 변경을 커밋하지 않는다.
 
-macOS 에서 확인했다. Windows 는 지원하지 않는다. 실제 기기 2대의 `--sync` 와 클라우드 드라이브 위의 `raw/` 링크는 아직 시험하지 않았다.
+macOS 에서 확인했다. Windows 는 지원하지 않는다. `--raw` 는 모든 기기에서 원천 파일이 필요할 때만 쓴다. `raw/` 에 파일이 이미 있으면 스크립트는 연결하지 않고 옮기는 명령을 보여 준다. 실제 기기 2대의 `--sync` 와 `--raw` 링크는 아직 시험하지 않았다.
 
 ## 사용법
 
