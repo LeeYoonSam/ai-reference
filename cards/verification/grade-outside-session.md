@@ -47,6 +47,7 @@ superseded_by:
 - 합의: Fable 5 공식 문서는 "Separate, fresh-context verifier subagents tend to outperform self-critique" 라고 쓴다. [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)
 - 합의: Boris Cherny 는 Claude 에게 검증 수단을 주면 품질이 "2-3x" 오른다고 했다. [InfoQ](https://infoq.com/news/2026/01/claude-code-creator-workflow/) 연구 보고서는 이 원칙을 2026-01 부터 2026-10 까지 바뀌지 않은 원칙으로 본다.
 - 주의: 위 ▶ 타임스탬프는 AgentOS 정리 영상 기준이다. 원 인터뷰의 해당 시점은 아직 찾지 않았다. 그래서 source_url 에 `&t=` 를 붙이지 않았다.
+- 충돌: Claude Code 의 harness-audit 안내서는 한 컨텍스트에 들어가는 작업에 정확성을 위해 매 호출이나 단계마다 붙인, 리드 모델과 같거나 낮은 등급의 리뷰어를 제거 후보로 든다. 기본 수정은 모델 1개의 루프 1개다. 품질 검사는 요청이나 저장소가 요구할 때만 끝난 결과에 1번 하는 것으로 남기고, 자체 기준이 없는 재검사는 남기지 않는다. 적어 둔 기준을 채웠는지 보는 검사는 남긴다. 갈리는 곳은 기준 없이 하는 추가 리뷰를 기본으로 두느냐다. 카드는 `harness-guard-is-per-model` 이다. [변경 이력 2.1.335](https://code.claude.com/docs/en/changelog#2-1-335)
 
 ## 지난 방식
 

@@ -11,7 +11,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - 코드 리뷰를 자동화한다: `self-review-before-pr-then-ci-review`, `risk-tier-decides-human-review`, `automerge-starts-as-dry-run`
 - 에이전트가 같은 실수를 반복한다: `correction-to-deterministic-check`, `codebase-is-the-largest-input`, `feedback-to-rules`
 - 문서 묶음을 정리본이나 위키로 만든다: `extract-then-verify-then-organize`, `provenance-on-every-fact`, `keep-conflicts-and-superseded-values`
-- 규칙, skill, CLAUDE.md 를 고친다: `skill-half-life-try-plain-prompt`, `fewer-format-rules`, `comments-are-not-enforceable`
+- 규칙, skill, CLAUDE.md, 하네스를 고친다: `skill-half-life-try-plain-prompt`, `harness-guard-is-per-model`, `fewer-format-rules`, `comments-are-not-enforceable`
 - 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `check-model-default-before-format-rules`
 - 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`
 
@@ -43,6 +43,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [골라 준 요약 대신 원본 데이터와 컴퓨터를 열어 준다](cards/context/open-raw-data-and-computer.md): 사용자는 요약 대신 원본 데이터, 직접 쓸 컴퓨터, 데이터를 가져오는 도구를 준다. 사용자는 각 도구가 가져오는 데이터를 설명한다. · principle · context, raw-data, tools · review_by 2027-10-29
 - [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md): 사용자는 스킬을 쓴 결과와 기본 프롬프트 결과를 함께 만든다. Claude 는 두 결과의 차이 목록만 만든다. 어느 쪽이 나은지는 사용자가 판단한다. · principle · context, skills, model-upgrade · review_by 2027-01-29
 - [기능 지도를 만들어 에이전트와 같은 이름으로 말한다](cards/context/feature-map-shared-vocabulary.md): 앱의 기능을 사용자 관점에서 나열한 문서를 만든다. 사용자와 에이전트가 같은 이름을 써서 에이전트가 대상을 추측하지 않는다. · pattern · context, vocabulary, runtime-verification · review_by 2027-12-04
+- [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md): 에이전트를 감싼 코드와 규칙은 모델마다 다른 산물이다. 구성 요소마다 출처를 묻고, 제거는 가설로 하나씩 평가로 잰다. 테스트와 권한 게이트는 남긴다. · principle · context, harness, half-life, verification · review_by 2027-12-04
 
 ## HR 업무 자동화 사례
 
