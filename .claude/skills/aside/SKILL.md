@@ -6,7 +6,9 @@ argument-hint: "<YouTube 또는 글 링크>"
 
 # /aside
 
-저장소 루트는 `/Users/leeyoonsam/Documents/ai-reference` 다. 아래 경로는 모두 이 루트 기준 절대 경로로 쓴다.
+이 skill 은 ai-reference 저장소 폴더에서 연 세션에서만 쓴다. 설치 스크립트가 이 skill 을 개인 skill 폴더에 연결하지 않기 때문이다. 아래에서 `<루트>` 는 지금 작업 폴더의 git 루트(`git rev-parse --show-toplevel`)의 절대 경로다.
+
+`<루트>` 에 `index.md` 와 `cards/` 가 함께 없으면, 사용자에게 "ai-reference 저장소 폴더에서 다시 불러 달라" 고 알리고 멈춘다.
 
 ## 1. 링크 확인
 
@@ -34,18 +36,18 @@ argument-hint: "<YouTube 또는 글 링크>"
 
 ## 3. 중복 확인
 
-1. `/Users/leeyoonsam/Documents/ai-reference/log.md` 가 없으면, log.md 에는 중복이 없다고 본다.
-2. log.md 가 있으면, `grep -F '<문서 ID>' /Users/leeyoonsam/Documents/ai-reference/log.md` 로 문서 ID 를 찾는다.
-3. `grep -rlF 'doc_id: <문서 ID>' /Users/leeyoonsam/Documents/ai-reference/notes/` 로 요약 노트의 frontmatter 를 찾는다.
+1. `<루트>/log.md` 가 없으면, log.md 에는 중복이 없다고 본다.
+2. log.md 가 있으면, `grep -F '<문서 ID>' <루트>/log.md` 로 문서 ID 를 찾는다.
+3. `grep -rlF 'doc_id: <문서 ID>' <루트>/notes/` 로 요약 노트의 frontmatter 를 찾는다.
 4. 2단계나 3단계에서 찾은 줄이 있으면, 사용자에게 "이미 있음" 과 찾은 줄을 알리고 멈춘다. 같은 영상을 Aside 에 두 번 맡기지 않기 위해서다.
 
 ## 4. 템플릿 확인
 
 1. 종류가 `article` 이고 `templates/aside-article.md` 가 없으면, 아래 3가지를 사용자에게 알리고 멈춘다.
-   - 글 템플릿은 2단계 작업이다.
+   - 글 템플릿은 아직 없다.
    - 그림이 필요 없는 글은 Aside 를 거치지 않아도 된다.
    - Claude 가 글을 직접 가져와서 `raw/` 에 저장하는 방법을 제안한다.
-2. `/Users/leeyoonsam/Documents/ai-reference/templates/aside-<종류>.md` 를 Read 한다.
+2. `<루트>/templates/aside-<종류>.md` 를 Read 한다.
 3. 템플릿 파일의 ```` ```text ```` 블록 1개의 내용만 꺼낸다. 맨 위의 주석은 프롬프트에 넣지 않는다.
 
 ## 5. 프롬프트 만들기

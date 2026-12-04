@@ -21,6 +21,19 @@ Checks in --check mode:
   3. Every top-level folder or file has a description in LAYOUT below.
   4. Every card file is listed in index.md, and every index.md link points to a file.
   5. Every script in scripts/ has a two-line docstring (English line, Korean line).
+  6. Every card has valid frontmatter, a source note that exists, an evidence section with
+     a link, no empty section, no role sentence in a prompt block, and no dangling card id.
+     The status is active, needs-review, deprecated, or retired. At most 50 cards are active.
+  7. index.md starts with a "where to start" map whose card ids all exist.
+  8. CLAUDE.md does not @import cards, and git tracks nothing under raw/.
+
+Warnings (printed, never a failure, so time alone never blocks a commit):
+  - An active card whose review_by date has passed.
+  - An experiment in log.md whose end date has passed with no experiment-result line.
+  - No feed-check line in log.md for more than 7 days, while the weekly-feed-check experiment is open.
+
+Checks 6 to 8 turn prose rules from CLAUDE.md and DESIGN.md into deterministic checks.
+Each message says what to do instead, because an agent reads the message and acts on it.
 """
 
 from __future__ import annotations
@@ -28,7 +41,9 @@ from __future__ import annotations
 import ast
 import os
 import re
+import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,24 +57,22 @@ LAYOUT = {
     "DESIGN.md": ("Design document. The source of truth for all rules.", "설계 문서. 모든 규칙의 원본이다."),
     "CLAUDE.md": ("Rules Claude follows in every session in this repository.", "Claude 가 이 저장소의 모든 세션에서 따르는 규칙."),
     "index.md": ("One line per card. Claude reads this first.", "카드마다 1줄. Claude 가 가장 먼저 읽는다."),
-    "log.md": ("Append-only work log (requested, ingested, compare).", "추가만 하는 작업 기록(requested, ingested, compare)."),
+    "log.md": ("Append-only work log (requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result).", "추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result)."),
     "notes": ("Normalized notes. One per source.", "표준 형식 요약 노트. 원천 1개당 1개."),
     "cards": ("Cards. One principle, pattern, prompt, or case per file.", "카드. 파일 1개에 원칙, 패턴, 프롬프트, 사례 중 1개."),
     "templates": ("Aside request templates used by /aside.", "/aside 가 쓰는 Aside 요청 템플릿."),
-    "scripts": ("Conversion and documentation scripts.", "변환 스크립트와 문서 자동화 스크립트."),
+    "scripts": ("Conversion, documentation, install, and feed-check scripts.", "변환, 문서 자동화, 설치, 피드 확인 스크립트."),
     "research": ("Deep-research notes and reports behind the design.", "설계의 근거가 된 딥리서치 노트와 보고서."),
-    ".claude": ("Claude Code project skills (/ref, /aside).", "Claude Code 프로젝트 skill(/ref, /aside)."),
+    ".claude": ("Claude Code skills (/ref, /plan-check, /aside) and the ref-verifier agent.", "Claude Code skill(/ref, /plan-check, /aside)과 ref-verifier 에이전트."),
     ".githooks": ("Git hooks. pre-commit regenerates and checks the docs.", "git hook. pre-commit 이 문서를 다시 만들고 검사한다."),
     ".github": ("CI workflow that runs the docs check on GitHub.", "GitHub 에서 문서 검사를 실행하는 CI workflow."),
     ".gitignore": ("Keeps raw/ and site/ out of git.", "raw/ 와 site/ 를 git 에서 제외한다."),
-    "prompts": ("Prompts that proved useful in real work.", "실무에서 효과를 확인한 프롬프트."),
-    "inbox": ("New items found by feed tracking, before triage.", "피드 추적으로 찾은 새 자료. 분류 전 상태."),
-    "sources": ("List of people and feeds to track.", "추적할 사람과 피드 목록."),
+    ".gitattributes": ("Tells git to keep both sides when log.md lines from two machines merge.", "두 기기가 더한 log.md 줄을 병합할 때 양쪽을 모두 살리게 한다."),
     "raw": ("Local only. Original PDF, HTML, transcripts, images. Not in git.", "로컬 전용. 원본 PDF, HTML, 자막, 이미지. git 에 없다."),
-    "site": ("Local only. Generated web pages (planned). Not in git.", "로컬 전용. 생성된 웹페이지(계획). git 에 없다."),
+    "site": ("Local only. Generated web pages. The plan was dropped on 2026-12-04. Not in git.", "로컬 전용. 생성된 웹페이지. 2026-12-04 에 계획을 내렸다. git 에 없다."),
 }
 SKIP_ENTRIES = {".git", ".DS_Store", "__pycache__", ".venv"}
-LOCAL_ONLY = {"raw", "site"}
+LOCAL_ONLY = {"raw"}
 
 CATEGORY = {
     "delegation": ("Delegation", "맡기는 방식"),
@@ -67,6 +80,8 @@ CATEGORY = {
     "context": ("Context, skills, handoff", "컨텍스트, skill, 작업 이어 가기"),
     "hr-automation": ("HR automation cases", "HR 업무 자동화 사례"),
     "format": ("Answer format", "답변 포맷"),
+    "environment": ("Agent environment", "에이전트 환경"),
+    "knowledge": ("Building a knowledge base", "지식 베이스 만들기"),
 }
 
 T = {
@@ -305,7 +320,176 @@ def check(texts: dict[str, str]) -> list[str]:
     for path, en, ko in script_docs():
         if not en or not ko or not re.search(r"[가-힣]", ko):
             problems.append(f"{path}: docstring needs an English first line and a Korean second line.")
+    problems += check_cards()
+    problems += check_repo_rules()
     return problems
+
+
+# ---------- library rules as deterministic checks ----------
+
+CARD_KEYS = ["id", "title", "type", "scope", "tags", "source_note", "source_url", "author", "tier",
+             "source_date", "valid_as_of", "model_context", "half_life", "review_by", "status"]
+CARD_ENUMS = {
+    "type": {"principle", "pattern", "prompt", "case", "anti-pattern"},
+    "scope": {"agent-task", "api-output", "both"},
+    "tier": {"T1", "T2"},
+    "half_life": {"short", "medium", "long"},
+    "status": {"active", "needs-review", "deprecated", "retired"},
+}
+ACTIVE_CARD_CAP = 50
+CARD_SECTIONS = ["원칙", "언제 쓰나", "프롬프트 문장", "근거", "지난 방식"]
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
+# A prompt line that opens by assigning a persona: "너는 ... 전문가다", "You are a ...".
+ROLE = re.compile(r"^\s*(너는|당신은|넌)\s.*(전문가|엔지니어|리뷰어|분석가|컨설턴트|에이전트)|^\s*(You are|Act as) (a|an|the) ", re.I)
+CARD_REF = re.compile(r"카드(?:는|인|도)? `([a-z0-9][a-z0-9-]+)`")
+
+
+def sections(body: str) -> list[tuple[str, str]]:
+    """Split a card body into (heading, text) pairs. Lines inside code fences are not headings."""
+    out: list[tuple[str, list[str]]] = []
+    fence = False
+    for line in body.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and line.startswith("## "):
+            out.append((line[3:].strip(), []))
+        elif out:
+            out[-1][1].append(line)
+    return [(h, "\n".join(lines).strip()) for h, lines in out]
+
+
+def text_blocks(body: str) -> list[str]:
+    return re.findall(r"```text\n(.*?)```", body, re.S)
+
+
+def check_cards() -> list[str]:
+    problems = []
+    cs = cards()
+    active = [c for c in cs if c.get("status") in ("active", "needs-review")]
+    if len(active) > ACTIVE_CARD_CAP:
+        problems.append(
+            f"cards/: {len(active)} cards are active. The cap is {ACTIVE_CARD_CAP}. "
+            "Set one card to retired or deprecated for each card you add. Start with cards that no recommend line in log.md names (DESIGN.md section 19.3)."
+        )
+    ids: dict[str, str] = {}
+    for c in cs:
+        path = c["_path"]
+        for key in CARD_KEYS:
+            if not c.get(key):
+                problems.append(f"{path}: frontmatter key '{key}' is missing or empty. See DESIGN.md 9.2 for the card format.")
+        for key, allowed in CARD_ENUMS.items():
+            if c.get(key) and c[key] not in allowed:
+                hint = " A card cites the original speaker, so a T3 summary channel cannot be the tier." if key == "tier" else ""
+                problems.append(f"{path}: {key} is '{c[key]}'. Use one of: {', '.join(sorted(allowed))}.{hint}")
+        for key in ("source_date", "valid_as_of", "review_by"):
+            if c.get(key) and not DATE.match(c[key]):
+                problems.append(f"{path}: {key} is '{c[key]}'. Write it as YYYY-MM-DD.")
+        stem = Path(path).stem
+        if c.get("id") and c["id"] != stem:
+            problems.append(f"{path}: id '{c['id']}' differs from the file name. Rename the file or set id: {stem}.")
+        if c.get("id") in ids:
+            problems.append(f"{path}: id '{c['id']}' is already used by {ids[c['id']]}. One name belongs to one card.")
+        ids.setdefault(c.get("id", ""), path)
+        if c.get("source_note") and not (ROOT / c["source_note"]).exists():
+            problems.append(f"{path}: source_note '{c['source_note']}' does not exist. Point it at the note in notes/ or the report in research/.")
+    for c in cs:
+        path = c["_path"]
+        body = re.sub(r"\A---\n.*?\n---\n", "", (ROOT / path).read_text(encoding="utf-8"), flags=re.S)
+        secs = sections(body)
+        names = [h for h, _ in secs]
+        for h, text in secs:
+            if h not in CARD_SECTIONS:
+                problems.append(f"{path}: section '## {h}' is not a card section. Use: {', '.join(CARD_SECTIONS)}.")
+            if not text:
+                problems.append(f"{path}: section '## {h}' is empty. Delete the heading too, because an empty heading invites invented content.")
+        for required in ("원칙", "근거"):
+            if required not in names:
+                problems.append(f"{path}: section '## {required}' is missing. Every card states one principle and its evidence.")
+        evidence = next((text for h, text in secs if h == "근거"), "")
+        if evidence and not re.search(r"\]\(https?://", evidence):
+            problems.append(f"{path}: '## 근거' has no link. Put the source link on each evidence line, where the reader finds it.")
+        for block in text_blocks(body):
+            for line in block.splitlines():
+                if ROLE.search(line):
+                    problems.append(f"{path}: prompt block has a role sentence: '{line.strip()[:50]}'. State the goal, reason, data location and check instead (DESIGN.md 4.2).")
+        for ref in CARD_REF.findall(body):
+            if ref not in ids:
+                problems.append(f"{path}: refers to card `{ref}`, which does not exist. Fix the id or remove the reference.")
+    index = (ROOT / "index.md").read_text(encoding="utf-8") if (ROOT / "index.md").exists() else ""
+    m = re.search(r"^## 어디서 시작하나\n(.*?)(?=^## )", index, re.S | re.M)
+    if cs and not m:
+        problems.append("index.md has no '## 어디서 시작하나' map before the category lists. Add one line per kind of task naming 1 to 3 card ids.")
+    elif m:
+        for ref in re.findall(r"`([a-z0-9][a-z0-9-]+)`", m.group(1)):
+            if ref not in ids:
+                problems.append(f"index.md: the '어디서 시작하나' map names `{ref}`, which is not a card id.")
+    return problems
+
+
+def check_repo_rules() -> list[str]:
+    problems = []
+    for name in ("CLAUDE.md", ".claude/CLAUDE.md"):
+        path = ROOT / name
+        if path.exists() and re.search(r"^\s*@\S*cards/", path.read_text(encoding="utf-8"), re.M):
+            problems.append(f"{name} imports a card with @. An imported file loads on every request. Let /ref read index.md and open cards on demand.")
+    try:
+        tracked = subprocess.run(["git", "ls-files", "--", "raw"], cwd=ROOT, capture_output=True, text=True, timeout=20)
+        if tracked.returncode == 0 and tracked.stdout.strip():
+            first = tracked.stdout.splitlines()[0]
+            problems.append(f"git tracks files under raw/ (first: {first}). Run git rm --cached -r raw and keep raw/ in .gitignore.")
+    except (OSError, subprocess.SubprocessError):
+        pass  # No git here. The .gitignore entry still applies.
+    return problems
+
+
+def overdue_cards() -> list[str]:
+    """Cards whose review_by date has passed. A warning, not a failure, so time alone never blocks a commit."""
+    today = date.today().isoformat()
+    return [
+        f"{c['_path']}: review_by {c['review_by']} has passed. Re-verify the card against its source, then move valid_as_of and review_by."
+        for c in cards()
+        if c.get("status") in ("active", "needs-review") and DATE.match(c.get("review_by", "")) and c["review_by"] < today
+    ]
+
+
+EXPERIMENT = re.compile(r"^(\d{4}-\d{2}-\d{2}) experiment \| ([^|]+?) \| [^|]*\| (\d{4}-\d{2}-\d{2}) \|")
+EXPERIMENT_RESULT = re.compile(r"^\d{4}-\d{2}-\d{2} experiment-result \| ([^|]+?) \|")
+
+
+def overdue_experiments() -> list[str]:
+    """Experiments in log.md whose end date has passed with no experiment-result line. A warning, not a failure."""
+    log = ROOT / "log.md"
+    if not log.exists():
+        return []
+    today = date.today().isoformat()
+    lines = log.read_text(encoding="utf-8").splitlines()
+    closed = {m.group(1) for m in map(EXPERIMENT_RESULT.match, lines) if m}
+    return [
+        f"log.md: experiment '{m.group(2)}' ended on {m.group(3)} with no result. Count its metric, then add an experiment-result line (keep or drop, with the reason)."
+        for m in map(EXPERIMENT.match, lines)
+        if m and m.group(3) < today and m.group(2) not in closed
+    ]
+
+
+FEED_CHECK = re.compile(r"^(\d{4}-\d{2}-\d{2}) feed-check \|")
+FEED_EXPERIMENT = "weekly-feed-check"
+
+
+def overdue_feed_check() -> list[str]:
+    """Warn when the weekly feed check is more than 7 days old. Counts from the experiment start when no check exists."""
+    log = ROOT / "log.md"
+    if not log.exists():
+        return []
+    lines = log.read_text(encoding="utf-8").splitlines()
+    started = [m.group(1) for m in map(EXPERIMENT.match, lines) if m and m.group(2) == FEED_EXPERIMENT]
+    dropped = any(m and m.group(1) == FEED_EXPERIMENT and "폐기" in line for line in lines for m in [EXPERIMENT_RESULT.match(line)])
+    if not started or dropped:
+        return []
+    last = max([m.group(1) for m in map(FEED_CHECK.match, lines) if m] + started)
+    days = (date.today() - date.fromisoformat(last)).days
+    if days <= 7:
+        return []
+    return [f"log.md: the last feed check was {days} days ago ({last}). Run python3 scripts/check_feeds.py and follow DESIGN.md section 12.4."]
 
 
 def main() -> int:
@@ -324,6 +508,8 @@ def main() -> int:
     if not check_only:
         return 0
     problems = check(texts)
+    for w in overdue_cards() + overdue_experiments() + overdue_feed_check():
+        print(f"docs check: warning: {w}", file=sys.stderr)
     for p in problems:
         print(f"docs check: {p}", file=sys.stderr)
     if not problems:
