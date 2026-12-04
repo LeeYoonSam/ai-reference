@@ -144,7 +144,8 @@ ai-reference/
     ├── skills/ref/SKILL.md         # 찾기와 추천
     ├── skills/plan-check/SKILL.md  # 계획 점검. 실험이다.
     ├── skills/aside/SKILL.md       # Aside 요청 프롬프트 생성
-    └── agents/ref-verifier.md      # 검증 에이전트. 실험이다.
+    ├── agents/ref-verifier.md      # 검증 에이전트. 실험이다.
+    └── settings.json               # 세션 시작 hook. 피드 확인이 7일을 넘으면 알린다.
 ```
 
 파일 이름 규칙은 `YYYY-MM-DD_<채널>_<주제>` 다. 날짜는 원본 영상의 게시일이다. 카테고리 폴더는 4개로 시작했고 2026-12-04 기준 7개다. 한 폴더의 카드가 10장을 넘으면, 그 폴더만 나눈다.
@@ -474,7 +475,7 @@ X 의 무료 RSS 경로는 2026-09 에 사라졌다. Nitter 와 XCancel 이 모�
 
 확인하는 피드는 2개다. Claude Code 변경 이력과 Claude Platform 릴리스 노트다. 모델 출시와 폐기는 릴리스 노트에 나온다. 12.2절의 나머지 소스는 정기적으로 확인하지 않는다.
 
-1. 사용자가 Claude 에게 "피드 확인해줘" 라고 한다. 마지막 `feed-check` 줄이 7일을 넘으면 `--check` 가 경고로 알린다.
+1. 사용자가 Claude 에게 "피드 확인해줘" 라고 한다. 마지막 `feed-check` 줄이 7일을 넘으면 3곳이 알린다. 이 저장소에서 세션을 시작할 때 `.claude/settings.json` 의 SessionStart hook 이 안내를 띄운다. 어느 프로젝트에서든 `/ref` 와 `/plan-check` 가 답 끝에 1줄을 붙인다. `--check` 가 경고를 낸다. 세 곳 모두 `python3 scripts/check_feeds.py --due` 와 같은 기준을 쓰고, 확인할 때까지 계속 알린다.
 2. Claude 가 `python3 scripts/check_feeds.py` 를 실행한다. 스크립트는 마지막 `feed-check` 날짜 이후의 항목을 출력한다. 파일에 쌓지 않는다.
 3. Claude 가 항목의 본문을 읽고, 영향받는 카드를 찾는다. 영향은 3가지다. 카드가 쓰는 기능이 바뀌었다, 카드가 권하는 우회가 기본 기능이 됐다, 카드가 이름으로 든 모델이 바뀌었다.
 4. Claude 가 카드 id, 항목 링크, 이유 1줄을 사용자에게 보여 준다. 사용자가 동의한 카드만 `status` 를 `needs-review` 로 바꾼다.
@@ -612,7 +613,7 @@ README 는 `README.md` 와 `README.ko.md` 2개다. 영어가 원본이고 한국
 | `review_by` 가 지난 카드를 다시 검증한다. | `--check` 가 경고로 나열한다. 실패는 아니다. | 2026-12-04 |
 | 추천할 때마다 사용 기록을 남긴다. | `/ref` 의 절차. 검사는 없다. | 2026-12-04 |
 | 종료일이 지난 실험에 `experiment-result` 줄을 쓴다. | `--check` 가 경고로 나열한다. 실패는 아니다. | 2026-12-04 |
-| 주 1회 피드 2개를 확인한다. | 마지막 `feed-check` 줄이 7일을 넘으면 `--check` 가 경고한다. | 2026-12-04 |
+| 주 1회 피드 2개를 확인한다. | 마지막 `feed-check` 줄이 7일을 넘으면 세션 시작 hook, `/ref`, `/plan-check`, `--check` 가 알린다. | 2026-12-04 |
 | `valid_as_of` 와 `review_by` 는 원문과 다시 대조했을 때만 옮긴다. | 없음. 판단이 필요하다. CLAUDE.md 에 적었다. | 2026-12-04 |
 | skill 의 동작을 바꾸기 전에 종료일이 있는 `experiment` 줄을 쓴다. | 없음. CLAUDE.md 에 적었다. | 2026-12-04 |
 | 카드와 `index.md` 가 일치한다. | `--check` | 2026-10-29 |
@@ -746,10 +747,10 @@ skill 의 동작과 설정은 실험으로 다룬다. 카드는 실험 줄을 �
 |---|---|---|---|
 | 사용 기록(`recommend`, `plan-check`, `verify`) | skill 과 에이전트 | 쓸 때마다 | 자동이다. |
 | 기록 맞추기(`install.py --sync`) | 사용자 | 기기를 바꾸기 전과 후 | `install.py --check` 가 커밋하지 않은 기록을 알린다. 사용자가 실행해야 보인다. |
-| 피드 2개 확인 | 사용자가 요청하고 Claude 가 한다. | 주 1회 | `--check` 의 경고. 커밋할 때만 보인다. |
+| 피드 2개 확인 | 사용자가 요청하고 Claude 가 한다. | 주 1회 | 7일을 넘기면 이 저장소의 세션 시작 hook, `/ref` 와 `/plan-check` 의 답 끝, `--check` 의 경고가 알린다. |
 | `review_by` 가 지난 카드 재검증 | 사용자와 Claude | 경고가 나올 때 | `--check` 의 경고. 커밋할 때만 보인다. |
 | 실험 판정과 `experiment-result` | 사용자가 요청하고 Claude 가 센다. | 종료일 | `--check` 의 경고. 커밋할 때만 보인다. |
 | `/skill-doctor` 로 쓰지 않는 skill 확인 | 사용자 | 월 1회 | 없다. 사용자의 기억에 기댄다. |
 | `short` 카드 재비교, `/doctor prompt-audit` | 사용자 | 주력 모델을 바꾼 날, 분기마다 | 없다. 사용자의 기억에 기댄다. |
 
-경고는 커밋할 때만 보인다. 커밋하지 않는 주에는 아무것도 알려 주지 않는다. 이 틈을 메울 후보는 Claude Code 의 예약 작업이다. 아직 만들지 않았다.
+피드 확인을 뺀 나머지 경고는 커밋할 때만 보인다. 다른 프로젝트의 세션 시작에도 피드 확인 안내를 띄우려면 사용자 설정(`~/.claude/settings.json`)의 SessionStart 에 `python3 -I <저장소>/scripts/check_feeds.py --due-hook --outside-repo` 를 넣는다. `--outside-repo` 는 이 저장소 안의 세션에서 안내가 2번 나오지 않게 한다. `install.py` 는 사용자 설정을 고치지 않으므로 기기마다 손으로 넣는다. 2026-12-04 에 소유자의 Mac 1대에 넣었다. 두 hook 모두 명령의 출력만 확인했고, 새 세션에서 실제로 뜨는지는 아직 확인하지 않았다.

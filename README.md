@@ -7,7 +7,7 @@ This repository is a personal library of methods for delegating work to Claude a
 <!-- AUTO:stats -->
 | Sources | Cards | Skills | Last ingest |
 |---|---|---|---|
-| 5 | 44 (Delegation 5, Verification and review 10, Context, skills, handoff 5, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6) | 3 | 2026-12-04 |
+| 6 | 45 (Delegation 5, Verification and review 10, Context, skills, handoff 6, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6) | 3 | 2026-12-04 |
 <!-- /AUTO:stats -->
 
 ## Why this project exists
@@ -287,7 +287,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | Before you delegate a task | Type `/ref 추천 <task description>`. If you already have a plan, type `/plan-check`. |
 | When a task is finished | Tell Claude "ref-verifier 로 검증해줘". |
 | Before and after you change machines | Run `python3 scripts/install.py --sync`. |
-| Once a week | Tell Claude "피드 확인해줘". |
+| Once a week | Tell Claude "피드 확인해줘". After seven days, a reminder keeps showing until you do it: when a session starts in this repository, and when you call `/ref` or `/plan-check` in any project. |
 | When the check prints a `review_by` warning | Ask Claude to check that card against its source again. If the card is still correct, Claude moves `valid_as_of` and `review_by`. If it is wrong, Claude sets `status` to `deprecated`. |
 | When `/ref` proposes `needs-review` | If you agree, the card goes back for review. Check it against its source again, as above. |
 | When more than 50 cards are active | The check fails. Set one existing card to `retired` or `deprecated` for each new card. Start with cards that no `recommend` line names. |
@@ -295,7 +295,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | On the day you change your main model, and each quarter | Compare the `short` cards again. Run `/doctor prompt-audit` to find old instructions. |
 | On an experiment end date (the first is 2027-01-04) | Run `--sync` on every machine. Then tell Claude "실험 판정해줘", which means "judge the experiments". Claude counts the lines in `log.md` and proposes to keep or drop each experiment. After you decide, Claude writes the `experiment-result` lines. The criteria for each experiment are in its `experiment` and `experiment-note` lines in `log.md`. |
 
-Check warnings show only at commit time. Nothing reminds you of the weekly, monthly, and quarterly tasks.
+Apart from the feed check, check warnings show only at commit time. Nothing reminds you of the monthly and quarterly tasks.
 
 ## Card format
 
@@ -394,6 +394,7 @@ This section is generated. It always matches the repository.
 | 2026-10-28 | 원티드 | [HR AI 에이전트 실무 레퍼런스](notes/2026-10-28_wanted_hr-ai-agent-ep03.md) | `yt-IrK71LslbFQ` | 5 |
 | 2026-11-06 | Anthropic | [Knowledge wiki with a dynamic workflow: 출처와 충돌을 지키는 지식 위키](notes/2026-11-06_anthropic_knowledge-wiki.md) | `web-github.com-knowledge-wiki` | 7 |
 | 2026-11-14 | AI Engineer | [All Code Is Slop (Except Mine): 신뢰 기반 에이전트 환경](notes/2026-11-14_ai-engineer_all-code-is-slop.md) | `yt-O_zcc6Xl12g` | 8 |
+| 2026-12-03 | Anthropic | [Harness Audit: 옛 모델에 맞춰 쓴 하네스 코드를 찾는 절차](notes/2026-12-03_anthropic_harness-audit.md) | `web-claude-code-harness-audit` | 1 |
 <!-- /AUTO:sources -->
 
 ### Cards
@@ -431,6 +432,7 @@ This section is generated. It always matches the repository.
 | [작업 정리 문서와 다음 프롬프트로 세션을 이어 간다](cards/context/end-of-day-handoff-doc.md) | pattern | short | 2027-01-29 |
 | [기능 지도를 만들어 에이전트와 같은 이름으로 말한다](cards/context/feature-map-shared-vocabulary.md) | pattern | medium | 2027-12-04 |
 | [내가 준 피드백을 모아 규칙 목록으로 바꾸고 리뷰 입력으로 쓴다](cards/context/feedback-to-rules.md) | pattern | medium | 2027-10-29 |
+| [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md) | principle | medium | 2027-12-04 |
 | [골라 준 요약 대신 원본 데이터와 컴퓨터를 열어 준다](cards/context/open-raw-data-and-computer.md) | principle | medium | 2027-10-29 |
 | [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md) | principle | short | 2027-01-29 |
 
@@ -522,7 +524,7 @@ This section is generated. It always matches the repository.
 - The link in the personal skills folder is confirmed on one Mac only. No official documentation sentence that guarantees it was found.
 - The rule against role sentences differs from Anthropic's prompting guide. It will be decided again after a comparison.
 - With several machines, `log.md` grows separately on each. The logs merge only when you run `install.py --sync`. A machine that did not pull recommends old cards.
-- Check warnings show only at commit time. In a week with no commit, nothing reminds you of the feed check or an experiment end date.
+- The experiment end date and `review_by` warnings show only at commit time. The feed check reminder shows when you open this repository or call `/ref` or `/plan-check`. To show it at session start in other projects too, add `python3 -I <repo>/scripts/check_feeds.py --due-hook --outside-repo` to a SessionStart hook in `~/.claude/settings.json` yourself. The install script does not change that file.
 
 ## References
 

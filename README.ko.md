@@ -7,7 +7,7 @@
 <!-- AUTO:stats -->
 | 원천 | 카드 | skill | 마지막 가져오기 |
 |---|---|---|---|
-| 5 | 44 (맡기는 방식 5, 검증과 리뷰 10, 컨텍스트, skill, 작업 이어 가기 5, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6) | 3 | 2026-12-04 |
+| 6 | 45 (맡기는 방식 5, 검증과 리뷰 10, 컨텍스트, skill, 작업 이어 가기 6, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6) | 3 | 2026-12-04 |
 <!-- /AUTO:stats -->
 
 ## 이 프로젝트가 필요한 이유
@@ -287,7 +287,7 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 | 일을 맡기기 전 | `/ref 추천 <작업 설명>` 을 입력한다. 계획이 이미 있으면 `/plan-check` 를 입력한다. |
 | 작업이 끝났을 때 | Claude 에게 "ref-verifier 로 검증해줘" 라고 한다. |
 | 기기를 바꾸기 전과 후 | `python3 scripts/install.py --sync` 를 실행한다. |
-| 주 1회 | Claude 에게 "피드 확인해줘" 라고 한다. |
+| 주 1회 | Claude 에게 "피드 확인해줘" 라고 한다. 7일을 넘기면 확인할 때까지 안내가 계속 나온다. 이 저장소에서 세션을 시작할 때, 그리고 어느 프로젝트에서든 `/ref` 나 `/plan-check` 를 부를 때다. |
 | 검사가 `review_by` 경고를 낼 때 | Claude 에게 그 카드를 원문과 다시 대조해 달라고 한다. 여전히 맞으면 Claude 가 `valid_as_of` 와 `review_by` 를 옮긴다. 틀리면 `status` 를 `deprecated` 로 바꾼다. |
 | `/ref` 가 `needs-review` 를 제안할 때 | 동의하면 카드가 재검토 상태가 된다. 위와 같이 원문과 다시 대조한다. |
 | 활성 카드가 50장을 넘을 때 | 검사가 실패한다. 새 카드 1장마다 기존 카드 1장을 `retired` 나 `deprecated` 로 바꾼다. 후보는 `recommend` 줄에 나온 적이 없는 카드부터 본다. |
@@ -295,7 +295,7 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 | 주력 모델을 바꾼 날, 분기마다 | `short` 카드를 다시 비교한다. `/doctor prompt-audit` 로 낡은 지시를 찾는다. |
 | 실험 종료일(첫 판정은 2027-01-04) | 모든 기기에서 `--sync` 를 실행한다. 그다음 Claude 에게 "실험 판정해줘" 라고 한다. Claude 가 `log.md` 의 줄을 세고 실험마다 유지나 폐기를 제안한다. 사용자가 정하면 Claude 가 `experiment-result` 줄을 쓴다. 실험마다의 유지 기준은 `log.md` 의 `experiment` 줄과 `experiment-note` 줄에 있다. |
 
-검사의 경고는 커밋할 때만 보인다. 주 1회, 월 1회, 분기 작업은 알려 주는 장치가 없다.
+피드 확인을 뺀 검사의 경고는 커밋할 때만 보인다. 월 1회와 분기 작업은 알려 주는 장치가 없다.
 
 ## 카드 형식
 
@@ -394,6 +394,7 @@ flowchart LR
 | 2026-10-28 | 원티드 | [HR AI 에이전트 실무 레퍼런스](notes/2026-10-28_wanted_hr-ai-agent-ep03.md) | `yt-IrK71LslbFQ` | 5 |
 | 2026-11-06 | Anthropic | [Knowledge wiki with a dynamic workflow: 출처와 충돌을 지키는 지식 위키](notes/2026-11-06_anthropic_knowledge-wiki.md) | `web-github.com-knowledge-wiki` | 7 |
 | 2026-11-14 | AI Engineer | [All Code Is Slop (Except Mine): 신뢰 기반 에이전트 환경](notes/2026-11-14_ai-engineer_all-code-is-slop.md) | `yt-O_zcc6Xl12g` | 8 |
+| 2026-12-03 | Anthropic | [Harness Audit: 옛 모델에 맞춰 쓴 하네스 코드를 찾는 절차](notes/2026-12-03_anthropic_harness-audit.md) | `web-claude-code-harness-audit` | 1 |
 <!-- /AUTO:sources -->
 
 ### 카드
@@ -431,6 +432,7 @@ flowchart LR
 | [작업 정리 문서와 다음 프롬프트로 세션을 이어 간다](cards/context/end-of-day-handoff-doc.md) | pattern | short | 2027-01-29 |
 | [기능 지도를 만들어 에이전트와 같은 이름으로 말한다](cards/context/feature-map-shared-vocabulary.md) | pattern | medium | 2027-12-04 |
 | [내가 준 피드백을 모아 규칙 목록으로 바꾸고 리뷰 입력으로 쓴다](cards/context/feedback-to-rules.md) | pattern | medium | 2027-10-29 |
+| [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md) | principle | medium | 2027-12-04 |
 | [골라 준 요약 대신 원본 데이터와 컴퓨터를 열어 준다](cards/context/open-raw-data-and-computer.md) | principle | medium | 2027-10-29 |
 | [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md) | principle | short | 2027-01-29 |
 
@@ -522,7 +524,7 @@ flowchart LR
 - 개인 skill 폴더의 링크 방식은 이 Mac 에서만 확인했다. 이 방식을 보장하는 공식 문서 문장은 찾지 못했다.
 - 역할 문장 금지 규칙은 Anthropic 프롬프트 가이드와 방향이 다르다. 비교한 뒤에 다시 정한다.
 - 기기가 여러 대이면 `log.md` 가 기기마다 따로 자란다. `install.py --sync` 를 실행해야 합쳐진다. pull 을 잊은 기기는 옛 카드를 추천한다.
-- 검사의 경고는 커밋할 때만 보인다. 커밋하지 않는 주에는 피드 확인과 실험 종료일을 알려 주는 것이 없다.
+- 실험 종료일과 `review_by` 경고는 커밋할 때만 보인다. 피드 확인 안내는 이 저장소를 열거나 `/ref`, `/plan-check` 를 부를 때 나온다. 다른 프로젝트의 세션 시작에도 띄우려면 `~/.claude/settings.json` 의 SessionStart hook 에 `python3 -I <저장소>/scripts/check_feeds.py --due-hook --outside-repo` 를 직접 넣는다. 설치 스크립트는 이 설정을 고치지 않는다.
 
 ## 참고 자료
 
