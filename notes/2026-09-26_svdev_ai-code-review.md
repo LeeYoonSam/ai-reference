@@ -16,6 +16,10 @@ summarizer: Aside
 raw:
   dir: raw/2026-09-26_svdev_ai-code-review/
   md_sha256: f0256a7539d85118aee0b85bfe26cd73ab0373dae008fc48acf0bb8bec08dfab
+  html_sha256: 8c23a2a1036ca1021ecd830f769ef6b92634df8f5a9dbb9b4efd959494a0a33c
+  pdf_sha256: 66de86587d05db97c63db90254629f18afb0af474c87b797e5d8e8dc6bf7a9e8
+  metadata_sha256: 1f99b241bf4836144be219131877aff9d7d29588b104aaea2f3e53a687cf5638
+  transcript_v2_sha256: b69969357bb7edeb73192d56a29b96b879f6c99c71b2ba3314e95bd97ca9b9fd
 tags: [verification, review, automation]
 valid_as_of: 2026-12-04
 ---
@@ -646,11 +650,32 @@ disable-model-invocation: true
 ### 자막 대조 결과 (Claude, 2026-12-04)
 
 - 이 노트의 타임스탬프는 `raw/2026-09-26_svdev_ai-code-review/transcript.ko.txt` 의 자동 생성 자막과 대조했다. 1절의 타임스탬프 15개는 자막의 해당 구간과 맞는다.
-- 1.5절의 "PR 이 너무 크면 점수를 높게" 는 자막과 다르다. 자막은 "너무 크다. 그러면 저는 점수를 낮게 줍니다" 이고, 바로 뒤에 "작은 PR 을 선호할 수 있도록" 이 나온다. [▶ 09:00](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=540s) 슬라이드를 보지 않고는 어느 쪽인지 확정할 수 없다.
+- 1.5절의 "PR 이 너무 크면 점수를 높게" 는 자막과 다르다. 자막은 "너무 크다. 그러면 저는 점수를 낮게 줍니다" 이고, 바로 뒤에 "작은 PR 을 선호할 수 있도록" 이 나온다. [▶ 09:00](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=540s) 슬라이드와 대조한 결과는 아래 "슬라이드 대조 결과" 절에 있다.
 - 발표자는 리스크 점수 자동 머지의 전제를 직접 말한다. 전제는 "리스크 스코어링이 정말 잘 되어 있다" 는 것이다. 발표자는 자기 회사에서는 이 전제가 성립한다고 말한다. [▶ 10:00](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=600s)
 - 발표자는 루브릭이 "절대적인 점수표가 아니다" 라고 말한다. 루브릭은 발표자가 웹 검색을 하고 직접 만든 것이다. [▶ 08:32](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=512s)
 - 발표자는 Ultra Review 를 써 보지 않았다고 말한다. 가격 "약 5불" 은 발표자의 기억이다. [▶ 13:21](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=801s)
-- 원천은 markdown 1개와 자막뿐이다. HTML 과 스크린샷이 없다. 그래서 `scripts/html2md.py` 를 쓰지 않았고, 링크 수와 이미지 수 비교도 하지 않았다.
+- 처음 가져온 원천은 markdown 1개와 자막뿐이었다. 2026-12-04 에 같은 영상의 둘째 Aside 결과물(HTML, PDF, 메타데이터, 자막)을 같은 폴더에 더했다. `scripts/html2md.py` 의 출력은 링크 225개, 이미지 18개다. Aside 가 보고한 수는 받지 못해 비교하지 못했다.
+
+### 슬라이드 대조 결과 (Claude, 2026-12-04, 둘째 원천)
+
+둘째 원천의 스크린샷 18장은 `raw/2026-09-26_svdev_ai-code-review/img/` 에 있다. 아래는 Claude 가 그중 3장(005, 006, 012)을 직접 보고 적은 것이다. 나머지 15장은 보지 않았다.
+
+![Risk Score 5축 슬라이드](../raw/2026-09-26_svdev_ai-code-review/img/005.jpg)
+
+- 슬라이드의 배점은 보안 30, 스코프 20, Breaking change 20, 테스트 커버리지 15, 마이그레이션 15 다. 합은 100 이다. [▶ 08:55](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=535s)
+- 1.5절의 PR 크기 점수는 슬라이드와 자막이 다르다. 슬라이드의 스코프 축은 "5파일 100줄은 낮게, 30파일 2000줄은 만점에 가깝게" 다. 큰 PR 이 위험 점수를 높게 받는다. 두 자막 파일은 모두 "점수를 낮게 줍니다" 다. [▶ 09:11](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=551s) Claude 의 해석: 슬라이드가 글로 적힌 기준이므로 "큰 PR 은 위험 점수가 높다" 로 읽는다. 작은 PR 을 선호하게 만든다는 목적은 양쪽이 같다.
+
+![Risk Score 액션 매트릭스 슬라이드](../raw/2026-09-26_svdev_ai-code-review/img/006.jpg)
+
+- 슬라이드의 구간은 0~15 `risk:low`, 16~35 `risk:medium`, 36~60 `risk:high`, 61~100 `risk:critical` 이다. [▶ 11:40](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=700s)
+- 1.6절 표의 High 행 "2명 이상" 은 슬라이드와 다르다. 슬라이드는 "AI 코멘트 + 시니어 1명 지정 + Security/Architecture 리뷰 추가 호출" 이다. Critical 행은 슬라이드에서 "즉시 사람 호출(Slack). RFC/ADR 링크 요구. Merge 차단" 이다.
+- 슬라이드 아래쪽은 "처음엔 모든 PR 을 `risk:medium` 이상으로" 두고 "첫날부터 0~15 를 진짜 자동으로 흘려보내지 말 것" 이라고 적는다.
+
+![pre-push 훅 요약 화면](../raw/2026-09-26_svdev_ai-code-review/img/012.jpg)
+
+- 실습에서 Claude Code 가 만든 pre-push 훅의 요약 화면은 한계 4가지를 적는다. `git push --no-verify` 로 우회할 수 있다. `claude` CLI 가 없거나 실행이 오류로 끝나면 리뷰를 건너뛰고 push 를 허용한다(Fail-open). 기본 모델을 쓰고, 느리거나 비용이 부담되면 `--model sonnet` 을 더한다. 리뷰는 `bypassPermissions` 로 돈다. [▶ 23:55](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=1435s)
+- 이 화면에서 자동 자막은 "그래서 트레이드 5회" 다. 둘째 원천은 이것을 "트레이드오프" 로 읽는다. 발표자는 이 말만 하고 넘어간다. 한계 4가지를 읽거나 설명하는 말은 자막에 없다. [▶ 24:07](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=1447s)
+- 둘째 원천은 실습 환경을 Claude Code v2.1.160, Opus 4.8 로 적는다. 012 화면에 두 표시가 있다. "Claude Code v2.1.160" 은 오른쪽 창의 위쪽에, "Opus 4.8 (1M)" 은 아래쪽 상태 줄에 있다.
 
 ### Aside 가 제기한 문제와 보완책
 

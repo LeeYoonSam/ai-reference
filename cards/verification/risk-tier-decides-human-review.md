@@ -45,6 +45,8 @@ superseded_by:
 ## 근거
 
 - 발표자는 PR 마다 0~100 의 위험 점수를 루브릭으로 매긴다. 축은 보안, 스코프, 브레이킹 체인지, 테스트 커버리지, 마이그레이션이다. 발표자는 보안에 30점을 배정했다. [▶ 08:32](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=512s)
+- 슬라이드의 배점은 보안 30, 스코프 20, Breaking change 20, 테스트 커버리지 15, 마이그레이션 15 다. 합은 100 이다. [▶ 08:55](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=535s)
+- 슬라이드의 구간은 0~15 low, 16~35 medium, 36~60 high, 61~100 critical 이다. high 는 시니어 1명 지정과 보안·아키텍처 리뷰 추가 호출이고, critical 은 머지 차단이다. [▶ 11:40](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=700s)
 - 발표자는 90점이면 사람이 반드시 리뷰해야 하고, 10점이면 그 순간에는 사람이 검토하지 않아도 된다고 말했다. [▶ 09:40](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=580s)
 - 발표자는 등급별 행동을 설명했다. "오토머지 후보" 는 자동으로 머지한다는 뜻이 아니다. 사람 1명이 승인하면 바로 머지할 수 있다는 뜻이다. [▶ 11:25](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=685s) [▶ 12:00](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=720s)
 - 발표자는 자신은 Low 등급을 그냥 자동 머지한다고 덧붙였다. [▶ 11:35](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=695s)
@@ -53,4 +55,5 @@ superseded_by:
 - 주의: 발표자는 이 루브릭이 절대적인 점수표가 아니라고 말했다. 발표자가 웹 검색을 하고 직접 만든 것이다. [▶ 08:40](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=520s)
 - 주의: 발표자는 사람 검토를 생략하는 전제가 "리스크 스코어링이 정말 잘 되어 있다" 는 것이라고 말했다. [▶ 10:10](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=610s)
 - 주의: 프롬프트 문장의 "가장 위험한 축이 전체 등급을 정한다" 는 Aside 의 보완이다. 발표자는 축의 점수를 합산한다. Aside 는 합산하면 큰 문제 1개가 작은 점수들에 묻힌다고 지적한다. Aside 는 LLM 의 판정이 실행마다 달라질 수 있다는 점도 지적한다.
-- 주의: 자동 자막에서 PR 크기 축의 점수 방향이 불분명하다. 자막은 "너무 크다. 그러면 점수를 낮게 줍니다" 이고 Aside 는 "높게" 로 적었다. [▶ 09:00](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=540s)
+- 주의: PR 크기 축은 슬라이드와 자막이 다르다. 슬라이드는 "5파일 100줄은 낮게, 30파일 2000줄은 만점에 가깝게" 다. 큰 PR 이 위험 점수를 높게 받는다. 자동 자막은 "점수를 낮게 줍니다" 다. [▶ 09:11](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=551s) Claude 의 해석: 글로 적힌 슬라이드를 따른다. 작은 PR 을 선호하게 만든다는 목적은 양쪽이 같다.
+- 주의: 슬라이드는 첫날부터 0~15 구간을 자동으로 흘려보내지 말라고 적는다.
