@@ -118,7 +118,7 @@ sequenceDiagram
   participant R as /ref skill
   participant L as index.md and cards
   participant S as Fresh subagents
-  U->>R: /ref 추천 task description
+  U->>R: /ref task description
   R->>L: Read index, pick up to 5 cards
   R-->>U: Recommended prompt, plain prompt, card IDs
   R->>L: Add a recommend line to log.md
@@ -140,7 +140,7 @@ When the same card appears twice in a comparison that the plain prompt won or ti
 | `DESIGN.md` | Design document. The source of truth for all rules. |
 | `CLAUDE.md` | Rules Claude follows in every session in this repository. |
 | `index.md` | One line per card. Claude reads this first. |
-| `log.md` | Append-only work log (requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
+| `log.md` | Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
 | `notes/` | Normalized notes. One per source. |
 | `cards/` | Cards. One principle, pattern, prompt, or case per file. |
 | `templates/` | Aside request templates used by /aside. |
@@ -214,18 +214,20 @@ This is confirmed on macOS. Windows is not supported. Use `--raw` only when you 
 ### Find cards
 
 ```text
-/ref verification
-/ref 검증
+/ref verification 카드 찾아줘
+/ref 검증 관련 카드 보여줘
 ```
+
+By default, `/ref` recommends a prompt. It shows a card list only when you ask it to find or show cards, as in "카드 찾아줘". You can also start the argument with `찾기`, as in `/ref 찾기 검증`. The first line of the answer names the mode.
 
 Claude reads the "where to start" map at the top of `index.md` first. Claude shows up to five cards with their titles, summaries, source links, and review dates. If no card fits, Claude says the library does not have it and does not invent advice. A card past its `review_by` date gets a "재검증 필요" tag, which means "needs re-check".
 
 ### Get a prompt recommendation
 
-Start the argument with `추천`, which means "recommend".
+Write the task as it is. You do not need the word `추천`, which means "recommend". If you write only a few words, Claude asks once what you want to do. You can also paste a prompt draft you already wrote. Then Claude keeps the goal and limits of the draft, and lists what it changed with the card IDs.
 
 ```text
-/ref 추천 신규 입사자 3개월 내 퇴사 원인을 분석해서 피플팀 회의 자료를 만들고 싶다
+/ref 신규 입사자 3개월 내 퇴사 원인을 분석해서 피플팀 회의 자료를 만들고 싶다
 ```
 
 Claude returns three things:
@@ -235,6 +237,8 @@ Claude returns three things:
 3. The IDs of the cards it used.
 
 The skill adds a `recommend` line to `log.md` with the card IDs. You do not have to write it.
+
+If you add a condition or another prompt in the same session, Claude revises the recommended prompt without a new `/ref` call. It shows the full revised prompt and what changed, and adds a `refine` line to `log.md`. It picks cards again only when the kind of task changes. This is an experiment that started on 2026-12-07.
 
 To compare, answer `비교`. The skill runs each prompt in a fresh subagent. Two judge subagents decide without knowing which prompt used cards. They see the two results in opposite orders. If the two verdicts differ, the result is a tie. You confirm the verdict, and the skill adds a `compare` line to `log.md`. This works only for tasks whose result is one text, such as a plan or a draft. If you ran both prompts yourself in fresh sessions, tell the skill with `/ref 비교 결과 추천 승`. The skill writes the line.
 
@@ -284,7 +288,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 
 | When | What to do |
 |---|---|
-| Before you delegate a task | Type `/ref 추천 <task description>`. If you already have a plan, type `/plan-check`. |
+| Before you delegate a task | Type `/ref <task description>`. If you already have a plan, type `/plan-check`. |
 | When a task is finished | Tell Claude "ref-verifier 로 검증해줘". |
 | Before and after you change machines | Run `python3 scripts/install.py --sync`. |
 | Once a week | Tell Claude "피드 확인해줘". After seven days, a reminder keeps showing until you do it: when a session starts in this repository, and when you call `/ref` or `/plan-check` in any project. |
@@ -488,7 +492,7 @@ This section is generated. It always matches the repository.
 |---|---|---|
 | `/aside` | `/aside <YouTube 또는 글 링크>` | [.claude/skills/aside/SKILL.md](.claude/skills/aside/SKILL.md) |
 | `/plan-check` | `/plan-check [계획 파일 경로] 또는 비워 두면 이 대화의 가장 최근 계획` | [.claude/skills/plan-check/SKILL.md](.claude/skills/plan-check/SKILL.md) |
-| `/ref` | `/ref [찾을 말] 또는 [추천 작업 설명]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
+| `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
 <!-- /AUTO:skills -->
 
 ### Scripts

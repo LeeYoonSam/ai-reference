@@ -118,7 +118,7 @@ sequenceDiagram
   participant R as /ref skill
   participant L as index.md 와 카드
   participant S as 새 서브에이전트
-  U->>R: /ref 추천 작업 설명
+  U->>R: /ref 작업 설명
   R->>L: index 를 읽고 카드를 최대 5장 고른다
   R-->>U: 추천 프롬프트, 기본 프롬프트, 카드 ID
   R->>L: log.md 에 recommend 줄을 더한다
@@ -140,7 +140,7 @@ sequenceDiagram
 | `DESIGN.md` | 설계 문서. 모든 규칙의 원본이다. |
 | `CLAUDE.md` | Claude 가 이 저장소의 모든 세션에서 따르는 규칙. |
 | `index.md` | 카드마다 1줄. Claude 가 가장 먼저 읽는다. |
-| `log.md` | 추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
+| `log.md` | 추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
 | `notes/` | 표준 형식 요약 노트. 원천 1개당 1개. |
 | `cards/` | 카드. 파일 1개에 원칙, 패턴, 프롬프트, 사례 중 1개. |
 | `templates/` | /aside 가 쓰는 Aside 요청 템플릿. |
@@ -214,18 +214,20 @@ macOS 에서 확인했다. Windows 는 지원하지 않는다. `--raw` 는 모�
 ### 카드 찾기
 
 ```text
-/ref verification
-/ref 검증
+/ref verification 카드 찾아줘
+/ref 검증 관련 카드 보여줘
 ```
+
+`/ref` 의 기본은 프롬프트 추천이다. 카드를 찾거나 보여 달라는 말이 있을 때만 카드 목록을 보여 준다. `/ref 찾기 검증` 처럼 `찾기` 로 시작해도 된다. 답의 첫 줄에 고른 모드가 나온다.
 
 Claude 는 `index.md` 맨 위의 "어디서 시작하나" 지도를 먼저 읽는다. Claude 가 카드를 최대 5장 보여 준다. 카드마다 제목, 요약, 원문 링크, 재검토일이 나온다. 맞는 카드가 없으면 Claude 는 라이브러리에 없다고 말하고 조언을 지어내지 않는다. `review_by` 가 지난 카드에는 "재검증 필요" 가 붙는다.
 
 ### 프롬프트 추천 받기
 
-인자를 `추천` 으로 시작한다.
+하려는 작업을 그대로 적는다. `추천` 낱말은 붙이지 않아도 된다. 낱말 몇 개만 적으면 Claude 가 하려는 작업을 1번 묻는다. 이미 쓴 프롬프트 초안을 붙여 넣어도 된다. 그러면 Claude 는 초안의 목표와 제약을 그대로 두고, 바뀐 곳을 카드 ID 와 함께 알린다.
 
 ```text
-/ref 추천 신규 입사자 3개월 내 퇴사 원인을 분석해서 피플팀 회의 자료를 만들고 싶다
+/ref 신규 입사자 3개월 내 퇴사 원인을 분석해서 피플팀 회의 자료를 만들고 싶다
 ```
 
 Claude 는 3가지를 돌려준다.
@@ -235,6 +237,8 @@ Claude 는 3가지를 돌려준다.
 3. 사용한 카드의 ID
 
 skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자가 쓸 필요는 없다.
+
+같은 세션에서 조건이나 프롬프트를 더 말하면, Claude 는 `/ref` 를 다시 부르지 않아도 추천 프롬프트를 고친다. 고친 프롬프트 전체와 바뀐 곳을 보여 주고, `log.md` 에 `refine` 줄을 더한다. 작업의 종류가 바뀌었을 때만 카드를 다시 고른다. 이것은 2026-12-07 에 시작한 실험이다.
 
 비교하려면 `비교` 라고 답한다. skill 이 프롬프트를 각각 새 서브에이전트로 실행한다. 판정 서브에이전트 2개가 어느 프롬프트가 카드를 썼는지 모르는 채로 판정한다. 둘은 두 결과를 서로 다른 순서로 본다. 두 판정이 다르면 무승부다. 사용자가 판정을 확정하면 skill 이 `log.md` 에 `compare` 줄을 더한다. 이 비교는 결과물이 계획이나 초안 같은 글 1개인 작업에만 쓴다. 사용자가 두 프롬프트를 새 세션에서 직접 실행했으면 `/ref 비교 결과 추천 승` 처럼 알린다. skill 이 기록한다.
 
@@ -284,7 +288,7 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 
 | 언제 | 무엇을 하나 |
 |---|---|
-| 일을 맡기기 전 | `/ref 추천 <작업 설명>` 을 입력한다. 계획이 이미 있으면 `/plan-check` 를 입력한다. |
+| 일을 맡기기 전 | `/ref <작업 설명>` 을 입력한다. 계획이 이미 있으면 `/plan-check` 를 입력한다. |
 | 작업이 끝났을 때 | Claude 에게 "ref-verifier 로 검증해줘" 라고 한다. |
 | 기기를 바꾸기 전과 후 | `python3 scripts/install.py --sync` 를 실행한다. |
 | 주 1회 | Claude 에게 "피드 확인해줘" 라고 한다. 7일을 넘기면 확인할 때까지 안내가 계속 나온다. 이 저장소에서 세션을 시작할 때, 그리고 어느 프로젝트에서든 `/ref` 나 `/plan-check` 를 부를 때다. |
@@ -488,7 +492,7 @@ flowchart LR
 |---|---|---|
 | `/aside` | `/aside <YouTube 또는 글 링크>` | [.claude/skills/aside/SKILL.md](.claude/skills/aside/SKILL.md) |
 | `/plan-check` | `/plan-check [계획 파일 경로] 또는 비워 두면 이 대화의 가장 최근 계획` | [.claude/skills/plan-check/SKILL.md](.claude/skills/plan-check/SKILL.md) |
-| `/ref` | `/ref [찾을 말] 또는 [추천 작업 설명]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
+| `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
 <!-- /AUTO:skills -->
 
 ### 스크립트

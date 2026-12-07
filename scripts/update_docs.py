@@ -57,7 +57,7 @@ LAYOUT = {
     "DESIGN.md": ("Design document. The source of truth for all rules.", "설계 문서. 모든 규칙의 원본이다."),
     "CLAUDE.md": ("Rules Claude follows in every session in this repository.", "Claude 가 이 저장소의 모든 세션에서 따르는 규칙."),
     "index.md": ("One line per card. Claude reads this first.", "카드마다 1줄. Claude 가 가장 먼저 읽는다."),
-    "log.md": ("Append-only work log (requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result).", "추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result)."),
+    "log.md": ("Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result).", "추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result)."),
     "notes": ("Normalized notes. One per source.", "표준 형식 요약 노트. 원천 1개당 1개."),
     "cards": ("Cards. One principle, pattern, prompt, or case per file.", "카드. 파일 1개에 원칙, 패턴, 프롬프트, 사례 중 1개."),
     "templates": ("Aside request templates used by /aside.", "/aside 가 쓰는 Aside 요청 템플릿."),
