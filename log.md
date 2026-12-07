@@ -31,3 +31,8 @@
 2026-12-04 experiment-note | weekly-feed-check | 마지막 feed-check 가 7일을 넘으면 알리는 장치를 더함: 저장소의 SessionStart hook, /ref 와 /plan-check 의 마지막 단계, 사용자 설정의 SessionStart hook(Mac 1대). 유지 기준과 종료일은 그대로. 되돌릴 때는 .claude/settings.json 과 두 skill 의 마지막 단계, check_feeds.py 의 --due 를 지운다
 2026-12-04 ingested | yt-Be5b6D1IoLI | 2026-09-26_svdev_ai-code-review | 카드 0장. 같은 영상의 둘째 Aside 결과물(HTML, PDF, 메타데이터, 자막)을 원천 폴더에 더하고 노트 1개와 카드 2장을 보강 | 링크 225, 이미지 18. Aside 가 보고한 수는 받지 못함
 2026-12-04 verified | yt-Be5b6D1IoLI | 별도 세션(ref-verifier)이 보탠 줄의 주장 35개를 스크린샷 3장과 자막에 대조 | 틀림 4건을 고침. 숫자, 구간, 타임스탬프, 해시는 맞았고 자막 인용 2곳, 해석 귀속 1곳, 화면 위치 1곳이 틀렸음
+2026-12-07 recommend | delegate-goal-not-task, open-raw-data-and-computer, review-verification-artifacts, lead-with-outcome, skill-half-life-try-plain-prompt | 안
+2026-12-07 experiment | ref-refine-in-session | 모드를 시작할 때 정하고 같은 세션의 후속 요청으로 추천 프롬프트를 고치면 사용자가 추천을 고쳐 쓴다 | 2027-01-04 | refine 줄 4건 이상이면 유지. 0건이면 폐기. 근거 없는 시작값 | .claude/skills/ref/SKILL.md 의 "이어서 고치기" 절, 추천 모드 16번 줄, 모드 선택 4~5번 줄을 지운다
+2026-12-07 experiment-note | ref-refine-in-session | 모드 규칙을 같은 날 바꿈: 기본은 추천이고, 카드를 찾아 달라는 말이 있을 때만 찾기다. 글의 모양으로 정하는 규칙은 내림. 유지 기준과 종료일은 그대로. 끄는 법의 모드 선택 줄은 2~4번 줄이다
+2026-12-07 experiment-note | ref-everywhere, ref-auto-usage-log, ref-in-session-compare | 2026-12-07 부터 /ref 의 기본 모드가 추천이다. 이날 이후의 recommend 줄 수는 이전과 조건이 다르다. 낱말만 넣던 조회도 recommend 줄을 남길 수 있다
+2026-12-07 verify | 밖 | 주장 124 | 틀림 3 | 확인 못 함 5
