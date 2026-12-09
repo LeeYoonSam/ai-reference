@@ -30,7 +30,7 @@ The full design is in [DESIGN.md](DESIGN.md). This section summarizes it.
 - **Keep cards small.** One card holds one principle. Claude reads only the cards it needs.
 - **Give every card an expiry date.** Each card has `half_life` and `review_by` fields.
 - **Do not force cards on the model.** A recommended prompt never pastes card text. Old instructions can hurt newer models.
-- **Always write a plain prompt as well.** The comparison runs when you ask for it. When the same card is on the losing or tied side twice, the card goes back for review.
+- **Compare with a plain prompt when you ask.** `/ref 비교 <task>` writes a plain prompt without cards and compares the two results. When the same card is on the losing or tied side twice, the card goes back for review.
 - **Grade outside the session.** A separate session checks the work. The session that made the work does not grade itself. The in-session comparison in `/ref` is weaker than this principle, because the same session rules load on both sides.
 - **Add features only when needed.** Automation and plugins come later, when a real need appears.
 
@@ -47,8 +47,8 @@ The recommend job follows four rules:
 
 1. The prompt has no role sentence such as "You are an expert".
 2. The prompt has only the goal, the reason, the location of the raw data, and the check method.
-3. Claude always writes a plain prompt as well.
-4. The skill logs which cards it used. You can ask it to run both prompts and compare them.
+3. Claude shows the prompt and then does the task with it in the same turn. It stops after the prompt if you ask for the prompt only. Actions that are hard to undo still follow the normal confirmation rules of the session.
+4. The skill logs which cards it used. It compares with a plain prompt only when you ask with `/ref 비교 <task>`.
 
 ### What goes into git
 
@@ -120,10 +120,11 @@ sequenceDiagram
   participant S as Fresh subagents
   U->>R: /ref task description
   R->>L: Read index, pick up to 5 cards
-  R-->>U: Recommended prompt, plain prompt, card IDs
+  R-->>U: Recommended prompt, card IDs
   R->>L: Add a recommend line to log.md
-  U->>R: 비교
-  R->>S: Run each prompt in its own subagent, judge blind
+  R-->>U: The result of the task, done with that prompt
+  U->>R: /ref 비교 task description
+  R->>S: Write a plain prompt, run each prompt in its own subagent, judge blind
   R-->>U: Both results and the verdict
   R->>L: Add a compare line to log.md
 ```
@@ -233,14 +234,16 @@ Write the task as it is. You do not need the word `추천`, which means "recomme
 Claude returns three things:
 
 1. A recommended prompt built from up to five cards.
-2. A plain prompt without cards.
-3. The IDs of the cards it used.
+2. The IDs of the cards it used.
+3. The result of the task. Claude does the task with the recommended prompt in the same turn. This is an experiment that started on 2026-12-09.
+
+To get the prompt without the work, say so in the request, for example `프롬프트만 줘` ("give me the prompt only").
 
 The skill adds a `recommend` line to `log.md` with the card IDs. You do not have to write it.
 
-If you add a condition or another prompt in the same session, Claude revises the recommended prompt without a new `/ref` call. It shows the full revised prompt and what changed, and adds a `refine` line to `log.md`. It picks cards again only when the kind of task changes. This is an experiment that started on 2026-12-07.
+If you asked for the prompt only and then add a condition or another prompt in the same session, Claude revises the recommended prompt without a new `/ref` call. It shows the full revised prompt and what changed, and adds a `refine` line to `log.md`. It picks cards again only when the kind of task changes. This is an experiment that started on 2026-12-07.
 
-To compare, answer `비교`. The skill runs each prompt in a fresh subagent. Two judge subagents decide without knowing which prompt used cards. They see the two results in opposite orders. If the two verdicts differ, the result is a tie. You confirm the verdict, and the skill adds a `compare` line to `log.md`. This works only for tasks whose result is one text, such as a plan or a draft. If you ran both prompts yourself in fresh sessions, tell the skill with `/ref 비교 결과 추천 승`. The skill writes the line.
+To compare, call `/ref 비교 <task>`. The skill writes the recommended prompt and a plain prompt without cards, and runs each in a fresh subagent. Two judge subagents decide without knowing which prompt used cards. They see the two results in opposite orders. If the two verdicts differ, the result is a tie. You confirm the verdict, and the skill adds a `compare` line to `log.md`. This works only for tasks whose result is one text, such as a plan or a draft. If you ran the recommended prompt and your own prompt yourself in fresh sessions, tell the skill with `/ref 비교 결과 추천 승`. The skill writes the line.
 
 `/ref` runs only when you type it. Claude does not start it by itself. After you run the install script, `/ref` works in every project. Use `/aside` only in a session opened in this repository folder, because the install script does not link `/aside`.
 
@@ -492,7 +495,7 @@ This section is generated. It always matches the repository.
 |---|---|---|
 | `/aside` | `/aside <YouTube 또는 글 링크>` | [.claude/skills/aside/SKILL.md](.claude/skills/aside/SKILL.md) |
 | `/plan-check` | `/plan-check [계획 파일 경로] 또는 비워 두면 이 대화의 가장 최근 계획` | [.claude/skills/plan-check/SKILL.md](.claude/skills/plan-check/SKILL.md) |
-| `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
+| `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘] 또는 [비교 + 작업 설명]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
 <!-- /AUTO:skills -->
 
 ### Scripts
@@ -523,7 +526,7 @@ This section is generated. It always matches the repository.
 - It is not confirmed that Aside always follows the requested file names.
 - Timestamps in the Felix cards point to the AgentOS summary video. The matching times in the original interview are not yet found.
 - `raw/` is not in git. Back it up with Time Machine or a cloud drive.
-- No record yet shows that a card beats the plain prompt. As of 2026-12-04, `log.md` has no `compare` line.
+- No record yet shows that a card beats the plain prompt. As of 2026-12-09, `log.md` has no `compare` line. Since that day `/ref` does not offer the comparison by itself.
 - The in-session comparison measures only what the cards add. The same CLAUDE.md and skills load on both sides.
 - The link in the personal skills folder is confirmed on one Mac only. No official documentation sentence that guarantees it was found.
 - The rule against role sentences differs from Anthropic's prompting guide. It will be decided again after a comparison.

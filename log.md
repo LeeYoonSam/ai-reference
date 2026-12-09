@@ -36,3 +36,30 @@
 2026-12-07 experiment-note | ref-refine-in-session | 모드 규칙을 같은 날 바꿈: 기본은 추천이고, 카드를 찾아 달라는 말이 있을 때만 찾기다. 글의 모양으로 정하는 규칙은 내림. 유지 기준과 종료일은 그대로. 끄는 법의 모드 선택 줄은 2~4번 줄이다
 2026-12-07 experiment-note | ref-everywhere, ref-auto-usage-log, ref-in-session-compare | 2026-12-07 부터 /ref 의 기본 모드가 추천이다. 이날 이후의 recommend 줄 수는 이전과 조건이 다르다. 낱말만 넣던 조회도 recommend 줄을 남길 수 있다
 2026-12-07 verify | 밖 | 주장 124 | 틀림 3 | 확인 못 함 5
+2026-12-07 recommend | delegate-goal-not-task,open-raw-data-and-computer,review-verification-artifacts,readability-over-brevity,lists-only-when-multifaceted | 밖
+2026-12-07 recommend | delegate-goal-not-task,deeper-not-bigger,open-raw-data-and-computer,grade-outside-session,review-verification-artifacts | 밖
+2026-12-07 recommend | delegate-goal-not-task,deeper-not-bigger,open-raw-data-and-computer,review-verification-artifacts,grade-outside-session | 밖
+2026-12-07 recommend | delegate-goal-not-task,check-what-ran-not-what-was-described,review-verification-artifacts,self-review-before-pr-then-ci-review,fix-inner-loop-before-automating | 밖
+2026-12-07 verify | 밖 | 주장 23 | 틀림 3 | 확인 못 함 1
+2026-12-07 recommend | delegate-goal-not-task,deeper-not-bigger,open-raw-data-and-computer,provenance-on-every-fact,absence-claim-is-a-hypothesis,extract-then-verify-then-organize,skill-half-life-try-plain-prompt,correction-to-deterministic-check | 밖
+2026-12-08 verify | 밖 | 주장 237 | 틀림 7 | 확인 못 함 2
+2026-12-08 verify | 밖 | 주장 238 | 틀림 7 | 확인 못 함 6
+2026-12-08 verify | 밖 | 주장 188 | 틀림 12 | 확인 못 함 6
+2026-12-08 verify | 밖 | 주장 257 | 틀림 16 | 확인 못 함 4
+2026-12-08 verify | 밖 | 주장 200 | 틀림 14 | 확인 못 함 1
+2026-12-08 verify | 밖 | 주장 153 | 틀림 18 | 확인 못 함 33
+2026-12-08 recommend | adversarial-review-with-judge,grade-outside-session,review-verification-artifacts,open-raw-data-and-computer | 밖
+2026-12-08 recommend | delegate-goal-not-task,open-raw-data-and-computer,fact-check-primary-sources,provenance-on-every-fact,absence-claim-is-a-hypothesis | 밖
+2026-12-08 verify | 밖 | 주장 226 | 틀림 12 | 확인 못 함 20
+2026-12-08 verify | 밖 | 주장 240 | 틀림 9 | 확인 못 함 13
+2026-12-09 recommend | open-raw-data-and-computer,provenance-on-every-fact,keep-conflicts-and-superseded-values,absence-claim-is-a-hypothesis,lead-with-outcome | 밖
+2026-12-09 recommend | nouns-to-verbs,role-sentence-roleplay-trap,lead-with-outcome,lists-only-when-multifaceted,review-verification-artifacts | 밖
+2026-12-09 verify | 밖 | 주장 259 | 틀림 16 | 확인 못 함 0
+2026-12-09 verify | 밖 | 주장 34 | 틀림 2 | 확인 못 함 1
+2026-12-09 verify | 밖 | 주장 72 | 틀림 8 | 확인 못 함 0
+2026-12-09 verify | 밖 | 주장 101 | 틀림 9 | 확인 못 함 2
+2026-12-09 recommend | skill-half-life-try-plain-prompt,harness-guard-is-per-model,nouns-to-verbs,open-raw-data-and-computer,lead-with-outcome | 밖
+2026-12-09 experiment-result | ref-in-session-compare | 폐기 | 소유자가 종료일보다 먼저 판정했다. 2026-12-04 부터 2026-12-09 까지 recommend 12건에 compare 0건이다. 추천 뒤의 비교 안내는 내리고, 비교는 "/ref 비교 <작업>" 요청형으로만 남긴다
+2026-12-09 experiment | ref-run-directly | 추천 프롬프트 1개만 만들고 그 프롬프트로 작업을 바로 진행하면 /ref 를 계속 쓰고 프롬프트만 받는 일은 드물다 | 2027-01-09 | recommend 줄 8건 이상(주 2건)이면 유지. 근거 없는 시작값 | SKILL.md 추천 모드의 13~15단계를 지우고 "프롬프트만 내고 멈춘다" 로 바꾼다
+2026-12-09 experiment-note | ref-refine-in-session | 2026-12-09 부터 이어서 고치기는 프롬프트만 받고 멈춘 경우에만 한다. 추천 프롬프트로 바로 진행하면 refine 줄이 생길 길이 없다. 이날 이후의 refine 0건은 이 절을 안 쓴 것인지 쓸 기회가 없던 것인지 가르지 못한다
+2026-12-09 recommend | nouns-to-verbs,correction-to-deterministic-check,review-verification-artifacts,codebase-is-the-largest-input | 밖
