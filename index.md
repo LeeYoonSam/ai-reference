@@ -13,6 +13,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - 문서 묶음을 정리본이나 위키로 만든다: `extract-then-verify-then-organize`, `provenance-on-every-fact`, `keep-conflicts-and-superseded-values`
 - 규칙, skill, CLAUDE.md, 하네스를 고친다: `skill-half-life-try-plain-prompt`, `harness-guard-is-per-model`, `fewer-format-rules`, `comments-are-not-enforceable`
 - 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `check-model-default-before-format-rules`
+- 큰 작업을 워크플로우로 맡길지 정한다: `workflow-only-when-one-context-breaks`, `name-workflow-shape-and-stop-condition`, `workflow-small-slice-and-budget-first`
 - 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`
 
 ## 맡기는 방식
@@ -22,6 +23,9 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [과제를 명사가 아니라 동사로 다시 정의하고 다른 분야의 방법을 끌어온다](cards/delegation/nouns-to-verbs.md): 사용자는 결과물 이름 대신 결과물이 하는 일로 과제를 다시 정의한다. 그다음 사용자는 그 일을 잘하는 분야의 실제 방법을 적용하게 한다. · pattern · delegation, range · review_by 2027-10-29
 - [역할을 씌우면 말투만 바뀐다. 전문가의 방법과 도구를 쓰게 한다](cards/delegation/role-sentence-roleplay-trap.md): 사용자는 역할 문장 대신 Claude 에게 최고 전문가의 방법과 도구를 먼저 말하게 한다. 그다음 Claude 가 그 방법과 도구를 실제로 쓴다. · anti-pattern · delegation, role-prompt, depth · review_by 2027-01-29
 - [목표는 일부러 터무니없이 높게 잡고 해 볼 만하다고 말해 준다](cards/delegation/set-absurd-goal.md): 사용자는 필요한 값보다 훨씬 높은 목표를 준다. 예: 10초를 5초로 줄여야 하면 0.2초를 요구한다. 그리고 그 목표가 해 볼 만하다고 말한다. · pattern · delegation, depth, goal · review_by 2027-01-29
+- [워크플로우는 한 컨텍스트가 무너질 작업에만 쓴다. 보통 작업에는 쓰지 않는다](cards/delegation/workflow-only-when-one-context-breaks.md): 항목이 많다, 만든 쪽이 검증한다, 턴이 길어 제약을 잊는다 중 하나가 예상될 때만 워크플로우를 쓴다. 아니면 세션 1개로 한다. · principle · delegation, workflow, multi-agent, cost · review_by 2027-12-11
+- [워크플로우를 맡길 때 모양과 멈춤 조건을 프롬프트에 적는다](cards/delegation/name-workflow-shape-and-stop-condition.md): 프롬프트에 나눌 단위, 검증하는 쪽, 멈춤 조건, 쓰기 격리를 적는다. 모양은 패턴 6개에서 고른다. 스크립트는 Claude 가 쓴다. · pattern · delegation, workflow, multi-agent, verification · review_by 2027-03-11
+- [큰 워크플로우는 작은 조각으로 먼저 돌리고 크기와 예산을 프롬프트에 적는다](cards/delegation/workflow-small-slice-and-budget-first.md): 폴더 1개나 좁은 질문으로 먼저 돌려 토큰 사용량을 본다. 에이전트 수, 토큰 예산, 작은 모델을 쓸 단계를 적는다. · pattern · delegation, workflow, cost, scope · review_by 2027-03-11
 
 ## 검증과 리뷰
 

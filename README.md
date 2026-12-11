@@ -7,7 +7,7 @@ This repository is a personal library of methods for delegating work to Claude a
 <!-- AUTO:stats -->
 | Sources | Cards | Skills | Last ingest |
 |---|---|---|---|
-| 6 | 45 (Delegation 5, Verification and review 10, Context, skills, handoff 6, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6) | 3 | 2026-12-04 |
+| 8 | 48 (Delegation 8, Verification and review 10, Context, skills, handoff 6, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6) | 3 | 2026-12-11 |
 <!-- /AUTO:stats -->
 
 ## Why this project exists
@@ -396,6 +396,8 @@ This section is generated. It always matches the repository.
 <!-- AUTO:sources -->
 | Published | Channel | Title | Doc ID | Cards |
 |---|---|---|---|---|
+| 2026-05-28 | Anthropic | [동적 워크플로우: 발표 글과 공식 문서](notes/2026-05-28_anthropic_dynamic-workflows.md) | `web-claude-code-dynamic-workflows` | 1 |
+| 2026-06-02 | Anthropic | [A harness for every task: 동적 워크플로우의 패턴과 쓰지 않을 때](notes/2026-06-02_anthropic_harness-for-every-task.md) | `web-anthropic-harness-for-every-task` | 2 |
 | 2026-09-26 | 실밸개발자 | [코드 리뷰가 병목이 되는 이유: AI 코드 리뷰 워크플로](notes/2026-09-26_svdev_ai-code-review.md) | `yt-Be5b6D1IoLI` | 4 |
 | 2026-10-26 | AgentOS | [클로드에게 일을 맡기는 법](notes/2026-10-26_agentos_delegate-to-claude.md) | `yt-gV0CtvIX5zk` | 12 |
 | 2026-10-28 | 원티드 | [HR AI 에이전트 실무 레퍼런스](notes/2026-10-28_wanted_hr-ai-agent-ep03.md) | `yt-IrK71LslbFQ` | 5 |
@@ -413,9 +415,12 @@ This section is generated. It always matches the repository.
 |---|---|---|---|
 | [맡기기 전에 깊이 프롬프트의 4가지 질문을 먼저 묻는다](cards/delegation/deeper-not-bigger.md) | prompt | medium | 2027-10-29 |
 | [작업을 하나씩 집어 주지 말고 목표로 맡긴다](cards/delegation/delegate-goal-not-task.md) | principle | medium | 2027-10-29 |
+| [워크플로우를 맡길 때 모양과 멈춤 조건을 프롬프트에 적는다](cards/delegation/name-workflow-shape-and-stop-condition.md) | pattern | short | 2027-03-11 |
 | [과제를 명사가 아니라 동사로 다시 정의하고 다른 분야의 방법을 끌어온다](cards/delegation/nouns-to-verbs.md) | pattern | medium | 2027-10-29 |
 | [역할을 씌우면 말투만 바뀐다. 전문가의 방법과 도구를 쓰게 한다](cards/delegation/role-sentence-roleplay-trap.md) | anti-pattern | short | 2027-01-29 |
 | [목표는 일부러 터무니없이 높게 잡고 해 볼 만하다고 말해 준다](cards/delegation/set-absurd-goal.md) | pattern | short | 2027-01-29 |
+| [워크플로우는 한 컨텍스트가 무너질 작업에만 쓴다. 보통 작업에는 쓰지 않는다](cards/delegation/workflow-only-when-one-context-breaks.md) | principle | medium | 2027-12-11 |
+| [큰 워크플로우는 작은 조각으로 먼저 돌리고 크기와 예산을 프롬프트에 적는다](cards/delegation/workflow-small-slice-and-budget-first.md) | pattern | short | 2027-03-11 |
 
 **Verification and review**
 
