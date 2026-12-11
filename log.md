@@ -63,3 +63,11 @@
 2026-12-09 experiment | ref-run-directly | 추천 프롬프트 1개만 만들고 그 프롬프트로 작업을 바로 진행하면 /ref 를 계속 쓰고 프롬프트만 받는 일은 드물다 | 2027-01-09 | recommend 줄 8건 이상(주 2건)이면 유지. 근거 없는 시작값 | SKILL.md 추천 모드의 13~15단계를 지우고 "프롬프트만 내고 멈춘다" 로 바꾼다
 2026-12-09 experiment-note | ref-refine-in-session | 2026-12-09 부터 이어서 고치기는 프롬프트만 받고 멈춘 경우에만 한다. 추천 프롬프트로 바로 진행하면 refine 줄이 생길 길이 없다. 이날 이후의 refine 0건은 이 절을 안 쓴 것인지 쓸 기회가 없던 것인지 가르지 못한다
 2026-12-09 recommend | nouns-to-verbs,correction-to-deterministic-check,review-verification-artifacts,codebase-is-the-largest-input | 밖
+2026-12-09 recommend | harness-guard-is-per-model,skill-half-life-try-plain-prompt,correction-to-deterministic-check,check-what-ran-not-what-was-described,lead-with-outcome | 밖
+2026-12-09 recommend | provenance-on-every-fact,keep-conflicts-and-superseded-values,absence-claim-is-a-hypothesis,extract-then-verify-then-organize,lead-with-outcome | 밖
+2026-12-09 recommend | review-verification-artifacts,check-what-ran-not-what-was-described,open-raw-data-and-computer,absence-claim-is-a-hypothesis,delegate-goal-not-task | 밖
+2026-12-10 verify | 밖 | 주장 15 | 틀림 3 | 확인 못 함 0
+2026-12-10 verify | 밖 | 주장 15 | 틀림 1 | 확인 못 함 0
+2026-12-11 ingested | web-anthropic-harness-for-every-task | 2026-06-02_anthropic_harness-for-every-task | 2 | Aside 를 거치지 않고 직접 받음. 카드 workflow-only-when-one-context-breaks, name-workflow-shape-and-stop-condition
+2026-12-11 ingested | web-claude-code-dynamic-workflows | 2026-05-28_anthropic_dynamic-workflows | 1 | 발표 글과 공식 문서 쪽을 한 노트로 묶음. 카드 workflow-small-slice-and-budget-first
+2026-12-11 verified | notes 2개와 cards/delegation 의 워크플로우 카드 3장 | ref-verifier 가 raw 의 글, 문서, 발표 글과 대조. 주장 147 | 틀림 7 을 고침: 합의 줄 요약 1, source_date 1, 키워드 동의 범위 2, 해석 표시 없는 기준 3. 작은 차이 5곳도 고침
