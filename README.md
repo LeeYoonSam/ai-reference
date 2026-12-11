@@ -32,7 +32,7 @@ The full design is in [DESIGN.md](DESIGN.md). This section summarizes it.
 - **Do not force cards on the model.** A recommended prompt never pastes card text. Old instructions can hurt newer models.
 - **Compare with a plain prompt when you ask.** `/ref 비교 <task>` writes a plain prompt without cards and compares the two results. When the same card is on the losing or tied side twice, the card goes back for review.
 - **Grade outside the session.** A separate session checks the work. The session that made the work does not grade itself. The in-session comparison in `/ref` is weaker than this principle, because the same session rules load on both sides.
-- **Add features only when needed.** Automation and plugins come later, when a real need appears.
+- **Add features only when needed.** New knowledge goes into cards, and the skills stay small. Automation, mods, and plugins come later, when a real need appears.
 
 ### Two jobs of /ref
 
@@ -522,6 +522,7 @@ This section is generated. It always matches the repository.
 | 2026-12-04 to 2027-01-04 | Experiments: `/ref` in every project, usage log, in-session comparison, `/plan-check`, `ref-verifier`, log sync between machines |
 | 2026-12-04 to 2027-01-29 | Experiment: weekly check of two feeds |
 | 2027-01-04 | Count the log lines and keep or drop each experiment. The steps are in the "When to do what" section. |
+| From 2026-12-11 | The direction is narrowed to a reference library. New knowledge goes into cards, and no skill behavior is added until the 2027-01-04 decision. See [DESIGN.md](DESIGN.md) section 19.10. |
 | Not decided | What to do when the recommended prompt never wins, and a fixed task set. See [DESIGN.md](DESIGN.md) section 19.7. |
 | Dropped | Site build, daily feed collection, search server, plugin for team sharing. See [DESIGN.md](DESIGN.md) section 19.8. |
 
