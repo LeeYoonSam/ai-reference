@@ -45,6 +45,7 @@ superseded_by:
 - 주의: Aside 는 두 모델이 같은 공개 코드로 학습해서 공통으로 놓치는 것이 남는다고 지적한다. Aside 는 근거로 LLM 의 자기선호 편향 연구를 든다. [arXiv 2404.13076](https://arxiv.org/abs/2404.13076) Claude 는 이 논문의 원문을 확인하지 않았다.
 - 주의: 모델 사이의 차이는 모델 세대마다 바뀐다. 그래서 half_life 는 short 다.
 - 주의: 자동 생성 자막 기준이다.
+- 주의: Claude Code 팀의 검증 글은 1차 리뷰어 위에 더 비싼 두 번째 리뷰어를 더하는 것이 1차를 조율하는 것보다 자주 더 나쁜 방법이라고 적는다. 다른 회사의 모델을 리뷰어로 쓰는 것에 대한 말은 그 글에 없다. 이 카드의 순서는 리뷰어를 더하는 것이 아니라 리뷰어를 다른 모델로 두는 것이다. 카드는 `tune-one-reviewer-before-stacking` 이다. [검증 글](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
 
 ## 지난 방식
 

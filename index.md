@@ -6,15 +6,15 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 
 작업 종류마다 먼저 열 카드다. 아래 이름은 카드 id 다. 전체 목록은 그 아래 분류에 있다.
 
-- 일을 맡기는 프롬프트를 쓴다: `delegate-goal-not-task`, `deeper-not-bigger`, `open-raw-data-and-computer`
+- 일을 맡기는 프롬프트를 쓴다: `delegate-goal-not-task`, `deeper-not-bigger`, `open-raw-data-and-computer`, `show-real-limits-avoid-undersized-budgets`
 - 결과를 검증한다: `grade-outside-session`, `review-verification-artifacts`, `check-what-ran-not-what-was-described`
-- 코드 리뷰를 자동화한다: `self-review-before-pr-then-ci-review`, `risk-tier-decides-human-review`, `automerge-starts-as-dry-run`
+- 코드 리뷰를 자동화한다: `self-review-before-pr-then-ci-review`, `risk-tier-decides-human-review`, `automerge-starts-as-dry-run`, `grade-reviewer-against-real-outcomes`, `tune-one-reviewer-before-stacking`
 - 에이전트가 같은 실수를 반복한다: `correction-to-deterministic-check`, `codebase-is-the-largest-input`, `feedback-to-rules`
 - 문서 묶음을 정리본이나 위키로 만든다: `extract-then-verify-then-organize`, `provenance-on-every-fact`, `keep-conflicts-and-superseded-values`
-- 규칙, skill, CLAUDE.md, 하네스를 고친다: `skill-half-life-try-plain-prompt`, `harness-guard-is-per-model`, `fewer-format-rules`, `comments-are-not-enforceable`
+- 규칙, skill, CLAUDE.md, 하네스를 고친다: `skill-half-life-try-plain-prompt`, `harness-guard-is-per-model`, `drop-patches-for-gaps-model-no-longer-has`, `fewer-format-rules`, `comments-are-not-enforceable`
 - 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `check-model-default-before-format-rules`
 - 큰 작업을 워크플로우로 맡길지 정한다: `workflow-only-when-one-context-breaks`, `name-workflow-shape-and-stop-condition`, `workflow-small-slice-and-budget-first`
-- 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`
+- 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`, `check-lives-outside-the-change`
 
 ## 맡기는 방식
 
@@ -39,6 +39,9 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [리스크 등급으로 사람이 볼 변경을 고른다. 사람은 판단을 보고 AI 는 패턴을 본다](cards/verification/risk-tier-decides-human-review.md): AI 가 변경마다 low, medium, high, critical 등급을 매긴다. 등급이 사람 리뷰의 양을 정한다. 처음에는 전부 medium 으로 둔다. · pattern · verification, review, risk, human-in-the-loop · review_by 2027-12-04
 - [자동 승인은 드라이런으로 시작한다. 표시만 하고 데이터가 쌓인 뒤에 켠다](cards/verification/automerge-starts-as-dry-run.md): 처음에는 "자동 승인할 수 있었다" 는 표시만 단다. 팀 동의, 저위험 변경, 보수적 임계치, 1~2주 드라이런이 먼저다. · pattern · verification, automation, rollout, safety · review_by 2027-12-04
 - [에이전트의 보고가 아니라 실행 기록을 확인한다](cards/verification/check-what-ran-not-what-was-described.md): 조율한 에이전트의 요약을 도구 호출과 로그 같은 기록과 맞춰 본다. 다르면 기록이 맞다. 모든 묶음이 읽혔는지를 가장 먼저 본다. · principle · verification, multi-agent, audit · review_by 2027-12-04
+- [리뷰어와 위험 분류기는 리뷰 코멘트가 아니라 실제 사고와 revert 로 채점한다](cards/verification/grade-reviewer-against-real-outcomes.md): 지난 사고, revert, fix-forward 로 평가 세트를 만든다. 문제없이 남은 변경을 대조군으로 넣고, 조율 세트와 시험 세트를 나눈다. · pattern · verification, review, evals, risk · review_by 2027-12-11
+- [검사는 판정받는 변경이 고칠 수 없는 곳에 둔다](cards/verification/check-lives-outside-the-change.md): 변경을 통과시키는 규칙은 변경이 손댈 수 없는 곳에서 읽는다. 리뷰 결과는 리뷰한 커밋에 묶는다. · principle · verification, review, rules, safety · review_by 2027-12-11
+- [리뷰어를 더 쌓기 전에 1차 리뷰어를 조율하고, 라운드는 앞 라운드 위에 쌓는다](cards/verification/tune-one-reviewer-before-stacking.md): 놓친 사례에서 규칙을 뽑아 리뷰어의 지침 파일에 넣는다. 다음 라운드는 앞 라운드의 결과를 받아서 본다. · pattern · verification, review, rules, cost · review_by 2027-12-11
 
 ## 컨텍스트, skill, 작업 이어 가기
 
@@ -48,6 +51,8 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md): 사용자는 스킬을 쓴 결과와 기본 프롬프트 결과를 함께 만든다. Claude 는 두 결과의 차이 목록만 만든다. 어느 쪽이 나은지는 사용자가 판단한다. · principle · context, skills, model-upgrade · review_by 2027-01-29
 - [기능 지도를 만들어 에이전트와 같은 이름으로 말한다](cards/context/feature-map-shared-vocabulary.md): 앱의 기능을 사용자 관점에서 나열한 문서를 만든다. 사용자와 에이전트가 같은 이름을 써서 에이전트가 대상을 추측하지 않는다. · pattern · context, vocabulary, runtime-verification · review_by 2027-12-04
 - [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md): 에이전트를 감싼 코드와 규칙은 모델마다 다른 산물이다. 구성 요소마다 출처를 묻고, 제거는 가설로 하나씩 평가로 잰다. 테스트와 권한 게이트는 남긴다. · principle · context, harness, half-life, verification · review_by 2027-12-04
+- [옛 모델의 빈틈을 메우던 문장을 프롬프트에서 뺀다. 재확인 의식, 부스터, 추론 지시, 의무 위임이다](cards/context/drop-patches-for-gaps-model-no-longer-has.md): "다시 확인해", IMPORTANT, 추론을 써 내라는 지시, 반드시 위임하라는 지시를 뺀다. 목표, 이유, 완료 기준을 적고 끝난 결과를 검사한다. · anti-pattern · context, prompt, harness, half-life, cost · review_by 2027-03-11
+- [실제 시간과 토큰 한도를 보여 주고 빨리 끝낼지 다 쓸지 말한다. 너무 작은 예산은 일을 일찍 멈추게 할 수 있다](cards/context/show-real-limits-avoid-undersized-budgets.md): 한도의 실제 값과 우선순위를 프롬프트에 적는다. 강제되는 한도는 안전장치로 남긴다. · pattern · context, prompt, harness, cost, budget · review_by 2027-03-11
 
 ## HR 업무 자동화 사례
 
