@@ -71,3 +71,16 @@
 2026-12-11 ingested | web-anthropic-harness-for-every-task | 2026-06-02_anthropic_harness-for-every-task | 2 | Aside 를 거치지 않고 직접 받음. 카드 workflow-only-when-one-context-breaks, name-workflow-shape-and-stop-condition
 2026-12-11 ingested | web-claude-code-dynamic-workflows | 2026-05-28_anthropic_dynamic-workflows | 1 | 발표 글과 공식 문서 쪽을 한 노트로 묶음. 카드 workflow-small-slice-and-budget-first
 2026-12-11 verified | notes 2개와 cards/delegation 의 워크플로우 카드 3장 | ref-verifier 가 raw 의 글, 문서, 발표 글과 대조. 주장 147 | 틀림 7 을 고침: 합의 줄 요약 1, source_date 1, 키워드 동의 범위 2, 해석 표시 없는 기준 3. 작은 차이 5곳도 고침
+2026-12-11 recommend | exception-based-review, absence-claim-is-a-hypothesis, readability-over-brevity | 밖
+2026-12-11 ingested | web-anthropic-unhobbling-agent-harnesses | 2026-12-08_anthropic_unhobbling-agent-harnesses | 1 | Aside 를 거치지 않고 직접 받음. 카드 drop-patches-for-gaps-model-no-longer-has
+2026-12-11 ingested | web-anthropic-prs-doubled-code-review | 2026-12-08_anthropic_prs-doubled-code-review | 1 | Aside 를 거치지 않고 직접 받음. 카드 grade-reviewer-against-real-outcomes
+2026-12-11 ingested | web-anthropic-claude-code-verification | 2026-11-16_anthropic_claude-code-verification | 0 | Aside 를 거치지 않고 직접 받음. 카드 상한 50장 때문에 이 글만의 카드는 만들지 않음. grade-reviewer-against-real-outcomes 의 근거로 씀
+2026-12-11 verified | notes 3개와 카드 drop-patches-for-gaps-model-no-longer-has, grade-reviewer-against-real-outcomes | ref-verifier 가 raw 의 article.md 와 대조. 주장 약 235 | 틀림 4 를 고침: 이득 없음의 범위 1, 목표를 결과로 쓴 문장 1, 대조군 인용 1, 해석 표시 1. 작은 차이 8곳도 고침
+2026-12-11 ingested | web-anthropic-claude-code-verification | 2026-11-16_anthropic_claude-code-verification | 2 | 같은 날 앞 줄의 카드 수 0 을 바꿈. 카드 check-lives-outside-the-change, tune-one-reviewer-before-stacking. 상한 50장 때문에 hr-automation 의 conversational-survey, upload-then-briefing, context-based-goal-suggestion 을 retired 로 바꿈(소유자 결정)
+2026-12-11 ingested | web-anthropic-unhobbling-agent-harnesses | 2026-12-08_anthropic_unhobbling-agent-harnesses | 2 | 같은 날 앞 줄의 카드 수 1 을 바꿈. 더한 카드 show-real-limits-avoid-undersized-budgets
+2026-12-11 verified | 카드 check-lives-outside-the-change, tune-one-reviewer-before-stacking, show-real-limits-avoid-undersized-budgets 와 기존 카드 3장에 더한 줄 | ref-verifier 가 raw 의 article.md 와 기존 카드와 대조. 주장 138 | 틀림 6 을 고침: 기존 카드 요약 3, 해석 표시 없는 원칙 2, 맥락이 바뀐 인용 1. 작은 차이 10곳도 고침. cross-model-review 와의 관계는 충돌에서 주의로 낮춤
+2026-12-14 recommend | provenance-on-every-fact,keep-conflicts-and-superseded-values,absence-claim-is-a-hypothesis,delegate-goal-not-task,lead-with-outcome | 밖
+2026-12-14 recommend | delegate-goal-not-task,review-verification-artifacts,grade-outside-session,check-what-ran-not-what-was-described,name-workflow-shape-and-stop-condition | 밖
+2026-12-14 plan-check | extract-then-verify-then-organize,grade-outside-session,provenance-on-every-fact,keep-conflicts-and-superseded-values,check-what-ran-not-what-was-described | 밖 | 지적 4 | 반영 4
+2026-12-14 recommend | provenance-on-every-fact,keep-conflicts-and-superseded-values,check-what-ran-not-what-was-described | 밖
+2026-12-14 feed-check | 새 항목 21 | 없음
