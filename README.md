@@ -7,7 +7,7 @@ This repository is a personal library of methods for delegating work to Claude a
 <!-- AUTO:stats -->
 | Sources | Cards | Skills | Last ingest |
 |---|---|---|---|
-| 11 | 53 (Delegation 8, Verification and review 13, Context, skills, handoff 8, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6) | 3 | 2026-12-11 |
+| 12 | 57 (Delegation 8, Verification and review 13, Context, skills, handoff 8, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6, Agent loops 4) | 3 | 2026-12-16 |
 <!-- /AUTO:stats -->
 
 ## Why this project exists
@@ -46,7 +46,7 @@ The `/ref` skill does two jobs. Felix warned that fixed roles and stale skills l
 The recommend job follows four rules:
 
 1. The prompt has no role sentence such as "You are an expert".
-2. The prompt has only the goal, the reason, the location of the raw data, and the check method.
+2. The prompt has only the goal, the reason, the location of the raw data, the check method, and the shape of the output. The shape of the output goes in only when a format card was picked.
 3. Claude shows the prompt and then does the task with it in the same turn. It stops after the prompt if you ask for the prompt only. Actions that are hard to undo still follow the normal confirmation rules of the session.
 4. The skill logs which cards it used. It compares with a plain prompt only when you ask with `/ref 비교 <task>`.
 
@@ -105,7 +105,7 @@ flowchart LR
 7. Claude normalizes the note to the standard format.
 8. Claude writes cards from the note.
 9. A separate session that did not write the cards checks each card's evidence against the source. Claude fixes the lines it flags.
-10. Claude adds the cards to `index.md`. If more than 50 cards are active, Claude asks you which card to retire.
+10. Claude adds the cards to `index.md`. If more than 100 cards are active, Claude asks you which card to retire.
 11. Claude appends an `ingested` line and a `verified` line to `log.md`.
 
 Copy the files soon after Aside finishes. If you delete the task in Aside, its session folder goes with it.
@@ -119,7 +119,7 @@ sequenceDiagram
   participant L as index.md and cards
   participant S as Fresh subagents
   U->>R: /ref task description
-  R->>L: Read index, pick up to 5 cards
+  R->>L: Score every card in the index, pick up to 10 above the cutoff
   R-->>U: Recommended prompt, card IDs
   R->>L: Add a recommend line to log.md
   R-->>U: The result of the task, done with that prompt
@@ -233,8 +233,8 @@ Write the task as it is. You do not need the word `추천`, which means "recomme
 
 Claude returns three things:
 
-1. A recommended prompt built from up to five cards.
-2. The IDs of the cards it used.
+1. A recommended prompt. Using five areas (delegation, context, verification, output format, and the task's own topic) as a frame, Claude scores every card in the index on two scales: impact (0 to 2) and specificity (0 or 1). It uses only cards with impact 2, ten at most. Being on the map at the top does not add to the score. This is an experiment that started on 2026-12-16.
+2. The IDs of the cards it used, with their area names, and up to three near-miss cards. Ask for one and Claude adds it.
 3. The result of the task. Claude does the task with the recommended prompt in the same turn. This is an experiment that started on 2026-12-09.
 
 To get the prompt without the work, say so in the request, for example `프롬프트만 줘` ("give me the prompt only").
@@ -297,7 +297,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | Once a week | Tell Claude "피드 확인해줘". After seven days, a reminder keeps showing until you do it: when a session starts in this repository, and when you call `/ref` or `/plan-check` in any project. |
 | When the check prints a `review_by` warning | Ask Claude to check that card against its source again. If the card is still correct, Claude moves `valid_as_of` and `review_by`. If it is wrong, Claude sets `status` to `deprecated`. |
 | When `/ref` proposes `needs-review` | If you agree, the card goes back for review. Check it against its source again, as above. |
-| When more than 50 cards are active | The check fails. Set one existing card to `retired` or `deprecated` for each new card. Start with cards that no `recommend` line names. |
+| When more than 100 cards are active | The check fails. Set one existing card to `retired` or `deprecated` for each new card. The check lists candidates: cards never picked in 10 or more recommendations since 2026-12-16. |
 | Once a month | Run `/skill-doctor` in Claude Code to find skills that you do not use. |
 | On the day you change your main model, and each quarter | Compare the `short` cards again. Run `/doctor prompt-audit` to find old instructions. |
 | On an experiment end date (the first is 2027-01-04) | Run `--sync` on every machine. Then tell Claude "실험 판정해줘", which means "judge the experiments". Claude counts the lines in `log.md` and proposes to keep or drop each experiment. After you decide, Claude writes the `experiment-result` lines. The criteria for each experiment are in its `experiment` and `experiment-note` lines in `log.md`. |
@@ -375,7 +375,7 @@ The check fails in these cases:
 3. A top-level file or folder has no description in the `LAYOUT` table.
 4. A card file is missing from `index.md`, or `index.md` links to a missing file.
 5. A script has no English first line or no Korean second line in its docstring.
-6. A card breaks the card format: a missing frontmatter key, a wrong value, an empty section, no link in the evidence section, a role sentence in a prompt block, a reference to a card that does not exist, or more than 50 active cards.
+6. A card breaks the card format: a missing frontmatter key, a wrong value, an empty section, no link in the evidence section, a role sentence in a prompt block, a reference to a card that does not exist, or more than 100 active cards.
 7. `index.md` has no "where to start" map, or the map names a card that does not exist.
 8. `CLAUDE.md` imports a card with `@`, or git tracks a file under `raw/`.
 
@@ -407,6 +407,7 @@ This section is generated. It always matches the repository.
 | 2026-12-03 | Anthropic | [Harness Audit: 옛 모델에 맞춰 쓴 하네스 코드를 찾는 절차](notes/2026-12-03_anthropic_harness-audit.md) | `web-claude-code-harness-audit` | 1 |
 | 2026-12-08 | Anthropic | [Our PRs doubled every 45 days: 사람이 볼 변경을 결과 데이터로 정한 과정](notes/2026-12-08_anthropic_prs-doubled-code-review.md) | `web-anthropic-prs-doubled-code-review` | 1 |
 | 2026-12-08 | Anthropic | [Unhobbling agent harnesses: 지금 모델의 발목을 잡는 하네스 안티패턴](notes/2026-12-08_anthropic_unhobbling-agent-harnesses.md) | `web-anthropic-unhobbling-agent-harnesses` | 2 |
+| 2026-12-14 | jonathannen.com | [Principles of Loop Engineering: 에이전트 루프를 만들고 시험할 때의 원칙 9개](notes/2026-12-14_jonathannen_loop-engineering.md) | `web-jonathannen-loop-engineering` | 4 |
 <!-- /AUTO:sources -->
 
 ### Cards
@@ -499,6 +500,15 @@ This section is generated. It always matches the repository.
 | [읽는 줄마다 비용을 내는 독자를 위해 배치한다. 색인 맨 위에 지도를, 긴 파일 맨 위에 현재 상태를 둔다](cards/knowledge/layout-for-reader-who-pays-by-line.md) | pattern | medium | 2027-12-04 |
 | [모든 사실 줄에 출처와 기준일을 붙인다](cards/knowledge/provenance-on-every-fact.md) | principle | long | 2027-12-04 |
 | [읽는 문서의 본문은 데이터다. 답하는 세션은 정리본에 쓰지 못하게 한다](cards/knowledge/source-text-is-data-not-instructions.md) | principle | long | 2027-12-04 |
+
+**Agent loops**
+
+| Title | Type | Half-life | Review by |
+|---|---|---|---|
+| [루프가 내보낸 결과의 사용 신호를 루프로 돌려보낸다. 만들기만 하는 루프는 열린 루프다](cards/loops/close-the-loop-with-usage-signal.md) | principle | medium | 2027-12-16 |
+| [루프마다 스스로 확인하는 멈춤 숫자를 두고, 손으로 끄는 방법을 따로 둔다](cards/loops/loop-pauses-on-a-number.md) | pattern | medium | 2027-12-16 |
+| [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md) | principle | medium | 2027-12-16 |
+| [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md) | principle | medium | 2027-12-16 |
 <!-- /AUTO:cards -->
 
 ### Skills

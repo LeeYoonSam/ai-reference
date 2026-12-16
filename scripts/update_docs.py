@@ -23,7 +23,7 @@ Checks in --check mode:
   5. Every script in scripts/ has a two-line docstring (English line, Korean line).
   6. Every card has valid frontmatter, a source note that exists, an evidence section with
      a link, no empty section, no role sentence in a prompt block, and no dangling card id.
-     The status is active, needs-review, deprecated, or retired. At most 50 cards are active.
+     The status is active, needs-review, deprecated, or retired. At most 100 cards are active.
   7. index.md starts with a "where to start" map whose card ids all exist.
   8. CLAUDE.md does not @import cards, and git tracks nothing under raw/.
 
@@ -82,6 +82,7 @@ CATEGORY = {
     "format": ("Answer format", "답변 포맷"),
     "environment": ("Agent environment", "에이전트 환경"),
     "knowledge": ("Building a knowledge base", "지식 베이스 만들기"),
+    "loops": ("Agent loops", "에이전트 루프"),
 }
 
 T = {
@@ -336,7 +337,39 @@ CARD_ENUMS = {
     "half_life": {"short", "medium", "long"},
     "status": {"active", "needs-review", "deprecated", "retired"},
 }
-ACTIVE_CARD_CAP = 50
+ACTIVE_CARD_CAP = 100
+# /ref picked cards by area (facet) from this date. Earlier recommend lines followed the
+# start map and a 5-card cap, so they say little about whether a card is useful.
+# /ref 가 이날부터 측면별로 카드를 고른다. 이전 recommend 줄은 지도와 5장 상한에 치우쳤다.
+FACET_SELECTION_START = "2026-12-16"
+RETIRE_MIN_CHANCES = 10
+
+
+def card_added(path: str) -> str:
+    try:
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ad", "--date=short", "--", path],
+                             cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        out = []
+    return out[-1] if out else date.today().isoformat()
+
+
+def retire_candidates(active: list[dict[str, str]]) -> str:
+    log = ROOT / "log.md"
+    lines = re.findall(r"^(\d{4}-\d{2}-\d{2}) recommend \|([^|]*)\|", log.read_text(encoding="utf-8"), re.M) if log.exists() else []
+    rows = []
+    for c in active:
+        cid = c.get("id", "")
+        since = max(card_added(c["_path"]), FACET_SELECTION_START)
+        chances = [ids for d, ids in lines if d >= since]
+        used = sum(1 for ids in chances if cid in [x.strip() for x in ids.split(",")])
+        if used == 0 and len(chances) >= RETIRE_MIN_CHANCES:
+            rows.append((len(chances), cid))
+    if not rows:
+        return (f" No card has had {RETIRE_MIN_CHANCES} recommend lines since {FACET_SELECTION_START} (or since it was added) without being picked,"
+                " so the log cannot name candidates yet. The owner picks by topic. Lines before that date followed the start map and a 5-card cap.")
+    rows.sort(reverse=True)
+    return " Candidates, never picked in N recommend lines since " + FACET_SELECTION_START + " or since added: " + ", ".join(f"{cid} ({n})" for n, cid in rows[:8]) + "."
 CARD_SECTIONS = ["원칙", "언제 쓰나", "프롬프트 문장", "근거", "지난 방식"]
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 # A prompt line that opens by assigning a persona: "너는 ... 전문가다", "You are a ...".
@@ -369,7 +402,8 @@ def check_cards() -> list[str]:
     if len(active) > ACTIVE_CARD_CAP:
         problems.append(
             f"cards/: {len(active)} cards are active. The cap is {ACTIVE_CARD_CAP}. "
-            "Set one card to retired or deprecated for each card you add. Start with cards that no recommend line in log.md names (DESIGN.md section 19.3)."
+            "Set one card to retired or deprecated for each card you add (DESIGN.md section 19.3)."
+            + retire_candidates(active)
         )
     ids: dict[str, str] = {}
     for c in cs:

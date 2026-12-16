@@ -7,7 +7,7 @@
 <!-- AUTO:stats -->
 | 원천 | 카드 | skill | 마지막 가져오기 |
 |---|---|---|---|
-| 11 | 53 (맡기는 방식 8, 검증과 리뷰 13, 컨텍스트, skill, 작업 이어 가기 8, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6) | 3 | 2026-12-11 |
+| 12 | 57 (맡기는 방식 8, 검증과 리뷰 13, 컨텍스트, skill, 작업 이어 가기 8, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6, 에이전트 루프 4) | 3 | 2026-12-16 |
 <!-- /AUTO:stats -->
 
 ## 이 프로젝트가 필요한 이유
@@ -46,7 +46,7 @@ PDF 를 모아 둔 폴더는 이 문제를 풀지 못한다. 사용자는 PDF �
 추천은 아래 4가지 규칙을 따른다.
 
 1. 프롬프트에 "너는 전문가야" 같은 역할 문장을 넣지 않는다.
-2. 프롬프트에는 목표, 이유, 원천 데이터 위치, 검증 방법만 넣는다.
+2. 프롬프트에는 목표, 이유, 원천 데이터 위치, 검증 방법, 결과물의 모양만 넣는다. 결과물의 모양은 형식 카드를 골랐을 때만 넣는다.
 3. Claude 는 프롬프트를 보여 준 뒤 같은 턴에서 그 프롬프트로 작업을 진행한다. 프롬프트만 달라고 하면 프롬프트 뒤에서 멈춘다. 되돌리기 어려운 행동은 세션의 평소 확인 규칙을 그대로 따른다.
 4. skill 이 사용한 카드를 기록한다. 기본 프롬프트와의 비교는 `/ref 비교 <작업>` 으로 요청할 때만 한다.
 
@@ -105,7 +105,7 @@ flowchart LR
 7. Claude 가 요약 노트를 표준 형식으로 정리한다.
 8. Claude 가 요약 노트에서 카드를 만든다.
 9. 카드를 쓰지 않은 별도 세션이 카드의 근거를 원문과 대조한다. Claude 가 지적받은 줄을 고친다.
-10. Claude 가 카드를 `index.md` 에 더한다. 활성 카드가 50장을 넘으면 내릴 카드를 사용자에게 묻는다.
+10. Claude 가 카드를 `index.md` 에 더한다. 활성 카드가 100장을 넘으면 내릴 카드를 사용자에게 묻는다.
 11. Claude 가 `log.md` 에 `ingested` 줄과 `verified` 줄을 더한다.
 
 Aside 가 끝나면 파일을 바로 가져온다. Aside 에서 작업을 지우면, 그 세션 폴더도 함께 지워지기 때문이다.
@@ -119,7 +119,7 @@ sequenceDiagram
   participant L as index.md 와 카드
   participant S as 새 서브에이전트
   U->>R: /ref 작업 설명
-  R->>L: index 를 읽고 카드를 최대 5장 고른다
+  R->>L: index 의 카드를 모두 채점하고 커트라인을 넘은 카드를 최대 10장 고른다
   R-->>U: 추천 프롬프트, 카드 ID
   R->>L: log.md 에 recommend 줄을 더한다
   R-->>U: 그 프롬프트로 진행한 작업의 결과
@@ -233,8 +233,8 @@ Claude 는 `index.md` 맨 위의 "어디서 시작하나" 지도를 먼저 읽�
 
 Claude 는 3가지를 돌려준다.
 
-1. 카드 최대 5장으로 만든 추천 프롬프트
-2. 사용한 카드의 ID
+1. 추천 프롬프트. Claude 는 작업을 측면 5개(맡기기, 컨텍스트, 검증, 결과물 형식, 작업 영역)를 틀로 삼아 index 의 카드를 하나도 빼지 않고 채점한다. 축은 영향(0~2)과 구체성(0~1)이고, 영향 2 인 카드만 쓴다. 전체는 10장 이하다. 맨 위의 지도는 점수에 들어가지 않는다. 이것은 2026-12-16 에 시작한 실험이다.
+2. 사용한 카드의 ID 와 측면 이름, 그리고 아깝게 뺀 카드 3장 이하. 넣으라고 하면 넣는다.
 3. 작업의 결과. Claude 는 같은 턴에서 추천 프롬프트로 작업을 진행한다. 이것은 2026-12-09 에 시작한 실험이다.
 
 작업 없이 프롬프트만 받으려면 요청에 `프롬프트만 줘` 라고 쓴다.
@@ -297,7 +297,7 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 | 주 1회 | Claude 에게 "피드 확인해줘" 라고 한다. 7일을 넘기면 확인할 때까지 안내가 계속 나온다. 이 저장소에서 세션을 시작할 때, 그리고 어느 프로젝트에서든 `/ref` 나 `/plan-check` 를 부를 때다. |
 | 검사가 `review_by` 경고를 낼 때 | Claude 에게 그 카드를 원문과 다시 대조해 달라고 한다. 여전히 맞으면 Claude 가 `valid_as_of` 와 `review_by` 를 옮긴다. 틀리면 `status` 를 `deprecated` 로 바꾼다. |
 | `/ref` 가 `needs-review` 를 제안할 때 | 동의하면 카드가 재검토 상태가 된다. 위와 같이 원문과 다시 대조한다. |
-| 활성 카드가 50장을 넘을 때 | 검사가 실패한다. 새 카드 1장마다 기존 카드 1장을 `retired` 나 `deprecated` 로 바꾼다. 후보는 `recommend` 줄에 나온 적이 없는 카드부터 본다. |
+| 활성 카드가 100장을 넘을 때 | 검사가 실패한다. 새 카드 1장마다 기존 카드 1장을 `retired` 나 `deprecated` 로 바꾼다. 후보는 검사가 나열한다. 2026-12-16 이후 추천이 10번 이상 있었는데 한 번도 쓰이지 않은 카드다. |
 | 월 1회 | Claude Code 의 `/skill-doctor` 로 쓰지 않는 skill 을 확인한다. |
 | 주력 모델을 바꾼 날, 분기마다 | `short` 카드를 다시 비교한다. `/doctor prompt-audit` 로 낡은 지시를 찾는다. |
 | 실험 종료일(첫 판정은 2027-01-04) | 모든 기기에서 `--sync` 를 실행한다. 그다음 Claude 에게 "실험 판정해줘" 라고 한다. Claude 가 `log.md` 의 줄을 세고 실험마다 유지나 폐기를 제안한다. 사용자가 정하면 Claude 가 `experiment-result` 줄을 쓴다. 실험마다의 유지 기준은 `log.md` 의 `experiment` 줄과 `experiment-note` 줄에 있다. |
@@ -375,7 +375,7 @@ flowchart LR
 3. 최상위 파일이나 폴더에 `LAYOUT` 표의 설명이 없다.
 4. 카드 파일이 `index.md` 에 없다. 또는 `index.md` 가 없는 파일을 가리킨다.
 5. 스크립트 docstring 에 영어 첫 줄이나 한국어 둘째 줄이 없다.
-6. 카드가 카드 형식을 어긴다. frontmatter 키 누락, 잘못된 값, 빈 섹션, 근거 섹션에 링크 없음, 프롬프트 블록의 역할 문장, 없는 카드를 가리키는 참조, 50장을 넘는 활성 카드가 해당한다.
+6. 카드가 카드 형식을 어긴다. frontmatter 키 누락, 잘못된 값, 빈 섹션, 근거 섹션에 링크 없음, 프롬프트 블록의 역할 문장, 없는 카드를 가리키는 참조, 100장을 넘는 활성 카드가 해당한다.
 7. `index.md` 에 "어디서 시작하나" 지도가 없다. 또는 지도가 없는 카드를 가리킨다.
 8. `CLAUDE.md` 가 카드를 `@` 로 import 한다. 또는 git 이 `raw/` 의 파일을 추적한다.
 
@@ -407,6 +407,7 @@ flowchart LR
 | 2026-12-03 | Anthropic | [Harness Audit: 옛 모델에 맞춰 쓴 하네스 코드를 찾는 절차](notes/2026-12-03_anthropic_harness-audit.md) | `web-claude-code-harness-audit` | 1 |
 | 2026-12-08 | Anthropic | [Our PRs doubled every 45 days: 사람이 볼 변경을 결과 데이터로 정한 과정](notes/2026-12-08_anthropic_prs-doubled-code-review.md) | `web-anthropic-prs-doubled-code-review` | 1 |
 | 2026-12-08 | Anthropic | [Unhobbling agent harnesses: 지금 모델의 발목을 잡는 하네스 안티패턴](notes/2026-12-08_anthropic_unhobbling-agent-harnesses.md) | `web-anthropic-unhobbling-agent-harnesses` | 2 |
+| 2026-12-14 | jonathannen.com | [Principles of Loop Engineering: 에이전트 루프를 만들고 시험할 때의 원칙 9개](notes/2026-12-14_jonathannen_loop-engineering.md) | `web-jonathannen-loop-engineering` | 4 |
 <!-- /AUTO:sources -->
 
 ### 카드
@@ -499,6 +500,15 @@ flowchart LR
 | [읽는 줄마다 비용을 내는 독자를 위해 배치한다. 색인 맨 위에 지도를, 긴 파일 맨 위에 현재 상태를 둔다](cards/knowledge/layout-for-reader-who-pays-by-line.md) | pattern | medium | 2027-12-04 |
 | [모든 사실 줄에 출처와 기준일을 붙인다](cards/knowledge/provenance-on-every-fact.md) | principle | long | 2027-12-04 |
 | [읽는 문서의 본문은 데이터다. 답하는 세션은 정리본에 쓰지 못하게 한다](cards/knowledge/source-text-is-data-not-instructions.md) | principle | long | 2027-12-04 |
+
+**에이전트 루프**
+
+| 제목 | 유형 | 반감기 | 재검토일 |
+|---|---|---|---|
+| [루프가 내보낸 결과의 사용 신호를 루프로 돌려보낸다. 만들기만 하는 루프는 열린 루프다](cards/loops/close-the-loop-with-usage-signal.md) | principle | medium | 2027-12-16 |
+| [루프마다 스스로 확인하는 멈춤 숫자를 두고, 손으로 끄는 방법을 따로 둔다](cards/loops/loop-pauses-on-a-number.md) | pattern | medium | 2027-12-16 |
+| [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md) | principle | medium | 2027-12-16 |
+| [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md) | principle | medium | 2027-12-16 |
 <!-- /AUTO:cards -->
 
 ### skill
