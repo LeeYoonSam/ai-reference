@@ -44,3 +44,8 @@ Claude 는 출력 채널이 마크다운을 렌더링할 때만 마크다운을 
 - OpenAI Model Spec 2025-02-12 판은 대화형 기본값을 Markdown 으로 뒀다. 2026-10-29 판은 이를 지우고 "If parts of the response are in a specific format (e.g., Markdown, code, JSON, LaTeX), GPT should adhere to the specifications of that format" 로 일반화했다. [Model Spec 2026-10-29](https://model-spec.openai.com/2026-10-29.html)
 - 주의: 헌법의 공개일 2026-01-21 은 2차 보도로 확인했다. 헌법 페이지에 날짜가 없다.
 - 관련 카드: `lists-only-when-multifaceted`, `agent-report-outcome-first`.
+
+## 지난 방식
+
+- 2026-12-16: 활성 카드 상한 50장에 걸려 내렸다(소유자 결정). 내용이 틀려서가 아니고 모델이 좋아져서도 아니다. `log.md` 의 `recommend` 줄에 한 번도 나오지 않았다. 다시 쓰려면 `status` 를 `active` 로 돌린다.
+- 2026-12-16: 같은 날 다시 `active` 로 돌렸다(소유자 결정). 내린 근거인 "recommend 줄에 한 번도 나오지 않음" 은 `/ref` 가 지도와 5장 상한으로 카드를 고른 탓에 치우친 지표였다. 같은 날 활성 카드 상한을 100장으로 올렸다.

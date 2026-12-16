@@ -49,3 +49,8 @@ CLAUDE.md 의 포맷 규칙을 하나씩 검사해 줘. 규칙마다 3가지를 
 - 충돌: 실무자 일부는 구체 규칙을 더하라고 한다. "Be concise" 대신 "3문장 이하" 같은 이진 규칙이 지켜진다는 보고다. 두 입장은 양립한다. 남기는 규칙은 적게, 남긴 규칙은 검증 가능하게 쓴다. [dev.to Peter Huang](https://dev.to/peterverse180/writing-a-claudemd-that-claude-actually-follows-4llo)
 - 주의: Claude 4.x 와 5.x 의 IFEval·IFBench 공식 수치는 1차 출처에 없다.
 - 관련 카드: `positive-format-instructions`, `check-model-default-before-format-rules`, `feedback-to-rules`.
+
+## 지난 방식
+
+- 2026-12-16: 활성 카드 상한 50장에 걸려 내렸다(소유자 결정). 내용이 틀려서가 아니고 모델이 좋아져서도 아니다. `log.md` 의 `recommend` 줄에 한 번도 나오지 않았다. 다시 쓰려면 `status` 를 `active` 로 돌린다.
+- 2026-12-16: 같은 날 다시 `active` 로 돌렸다(소유자 결정). 내린 근거인 "recommend 줄에 한 번도 나오지 않음" 은 `/ref` 가 지도와 5장 상한으로 카드를 고른 탓에 치우친 지표였다. 같은 날 활성 카드 상한을 100장으로 올렸다.
