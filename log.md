@@ -84,3 +84,21 @@
 2026-12-14 plan-check | extract-then-verify-then-organize,grade-outside-session,provenance-on-every-fact,keep-conflicts-and-superseded-values,check-what-ran-not-what-was-described | 밖 | 지적 4 | 반영 4
 2026-12-14 recommend | provenance-on-every-fact,keep-conflicts-and-superseded-values,check-what-ran-not-what-was-described | 밖
 2026-12-14 feed-check | 새 항목 21 | 없음
+2026-12-14 recommend | grade-outside-session,adversarial-review-with-judge,cross-model-review,delegate-goal-not-task | 밖
+2026-12-15 recommend | workflow-only-when-one-context-breaks,name-workflow-shape-and-stop-condition,workflow-small-slice-and-budget-first,review-verification-artifacts,grade-outside-session | 밖
+2026-12-15 plan-check | review-verification-artifacts,grade-outside-session,codebase-is-the-largest-input | 밖 | 지적 3 | 반영 3
+2026-12-15 plan-check | grade-outside-session,review-verification-artifacts | 밖 | 지적 2 | 반영 2
+2026-12-15 plan-check | review-verification-artifacts,grade-outside-session,check-what-ran-not-what-was-described,check-lives-outside-the-change | 밖 | 지적 4 | 반영 4
+2026-12-16 plan-check | review-verification-artifacts,grade-outside-session,check-what-ran-not-what-was-described,check-lives-outside-the-change | 밖 | 지적 2 | 반영 2
+2026-12-16 plan-check | check-lives-outside-the-change,workflow-small-slice-and-budget-first,check-what-ran-not-what-was-described,correction-to-deterministic-check | 밖 | 지적 2 | 반영 2
+2026-12-16 ingested | web-jonathannen-loop-engineering | 2026-12-14_jonathannen_loop-engineering | 4 | Aside 를 거치지 않고 직접 받음. 근거로 링크된 같은 저자 글 10개와 arXiv 2608.21884 초록을 raw 의 related 에 함께 저장. 새 분류 loops. 카드 loop-pauses-on-a-number, one-writer-per-loop-output, one-measurable-purpose-per-loop, close-the-loop-with-usage-signal. 기존 카드 6장에 합의·주의 줄을 더함
+2026-12-16 verified | notes 2026-12-14_jonathannen_loop-engineering 와 카드 4장, 기존 카드 6장에 더한 줄 | ref-verifier 가 raw 의 text.txt, original.html, related 와 대조. 주장 74 | 틀림 1 을 고침: 게시일의 근거(메타데이터에 datePublished 가 있음). 작은 차이 10곳도 고침: 표시 없는 해석 4, 약해진 단서 3, 인용 위치 1, 빠진 링크 2
+2026-12-16 ingested | web-jonathannen-loop-engineering | 2026-12-14_jonathannen_loop-engineering | 4 | 같은 날 앞 줄에 더함. 상한 50장 때문에 format 의 positive-format-instructions, markdown-only-when-rendered, fewer-format-rules, agent-report-outcome-first 를 retired 로 바꿈(소유자 결정)
+2026-12-16 experiment | ref-facet-selection | /ref 추천과 /plan-check 가 지도와 5장 상한 대신 작업의 측면 5개(맡기기, 컨텍스트, 검증, 결과물 형식, 작업 영역)별로 index 전체에서 카드를 고르면, 작업에 맞는 카드가 더 다양하게 쓰이고 두루 맞는 카드 쏠림이 준다 | 2027-01-16 | 기간 안 recommend 줄 기준. 기준선 28장(2026-12-16 까지 쓰인 카드)에 없던 카드 8장 이상 등장, 상위 3장의 비중 25% 이하(기준선 32/106 약 30%), 줄당 평균 카드 수 8 이하를 모두 넘으면 유지. 근거 없는 시작값 | .claude/skills/ref/SKILL.md 의 "카드 고르기" 절을 지우고 추천 모드 2단계를 "찾기 모드의 카드 고르기" 로 되돌린다. plan-check SKILL.md 2~3단계도 되돌린다
+2026-12-16 experiment-note | ref-facet-selection | 원인 분석: 2026-12-16 까지 recommend 22줄 중 16줄이 정확히 5장이다. 쓰인 카드 28장 중 21장이 "어디서 시작하나" 지도에 있었다. 추천 프롬프트의 항목이 목표, 이유, 데이터 위치, 검증 4가지여서 형식 카드가 들어갈 자리가 없었다. 지표가 ref-run-directly(recommend 줄 수)와 다르므로 함께 켠다
+2026-12-16 experiment-note | ref-facet-selection | 같은 날 활성 카드 상한을 50장에서 100장으로 올리고 format 카드 4장(positive-format-instructions, markdown-only-when-rendered, fewer-format-rules, agent-report-outcome-first)을 다시 active 로 돌림(소유자 결정). 기준선 28장과 106 슬롯은 그대로 쓴다. 후보 카드가 54장으로 늘어 새 카드 등장 수가 커질 수 있다
+2026-12-16 experiment-note | ref-facet-selection | 같은 날 hr-automation 카드 3장(conversational-survey, upload-then-briefing, context-based-goal-suggestion)도 다시 active 로 돌림(소유자 결정). 활성 카드 57장
+2026-12-16 experiment-note | ref-facet-selection | 같은 날 데이터가 쌓이기 전에 고르는 방식을 바꿈(소유자 요청): 측면별 0~2장 대신 index 의 카드 전부를 영향 0~2, 구체성 0~1 로 채점하고 영향 2 인 카드만 쓴다. 상한 8장을 10장으로. 답에 아깝게 뺀 카드 3장 이하를 적는다. 유지 기준 중 줄당 평균 카드 수는 8 이하에서 7 이하로 바꾼다. 상한이 아니라 커트라인이 장수를 정하는지 보기 위해서다. 근거 없는 시작값. 끄는 법은 그대로
+2026-12-16 plan-check | check-lives-outside-the-change,keep-conflicts-and-superseded-values,risk-tier-decides-human-review,comments-are-not-enforceable | 밖 | 지적 4 | 반영 4
+2026-12-16 plan-check | grade-outside-session,review-verification-artifacts,check-lives-outside-the-change,absence-claim-is-a-hypothesis,codebase-is-the-largest-input | 밖 | 지적 5 | 반영 5
+2026-12-16 plan-check | absence-claim-is-a-hypothesis,check-lives-outside-the-change,grade-outside-session,open-raw-data-and-computer,codebase-is-the-largest-input,check-what-ran-not-what-was-described,review-verification-artifacts | 밖 | 지적 4 | 반영 4
