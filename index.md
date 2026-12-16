@@ -12,9 +12,10 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - 에이전트가 같은 실수를 반복한다: `correction-to-deterministic-check`, `codebase-is-the-largest-input`, `feedback-to-rules`
 - 문서 묶음을 정리본이나 위키로 만든다: `extract-then-verify-then-organize`, `provenance-on-every-fact`, `keep-conflicts-and-superseded-values`
 - 규칙, skill, CLAUDE.md, 하네스를 고친다: `skill-half-life-try-plain-prompt`, `harness-guard-is-per-model`, `drop-patches-for-gaps-model-no-longer-has`, `fewer-format-rules`, `comments-are-not-enforceable`
-- 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `check-model-default-before-format-rules`
+- 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `readability-over-brevity`, `check-model-default-before-format-rules`
 - 큰 작업을 워크플로우로 맡길지 정한다: `workflow-only-when-one-context-breaks`, `name-workflow-shape-and-stop-condition`, `workflow-small-slice-and-budget-first`
 - 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`, `check-lives-outside-the-change`
+- 일정이나 이벤트로 계속 도는 에이전트 루프를 설계한다: `one-measurable-purpose-per-loop`, `one-writer-per-loop-output`, `loop-pauses-on-a-number`, `close-the-loop-with-usage-signal`, `check-lives-outside-the-change`
 
 ## 맡기는 방식
 
@@ -80,6 +81,13 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [체크의 에러 메시지에 근본 원인을 고치는 방법을 적는다](cards/environment/error-message-points-to-root-cause.md): 에이전트는 에러 메시지를 읽고 다음 행동을 정한다. 메시지에 금지 이유와 대신 쓸 것을 적는다. · pattern · environment, lint, error-message · review_by 2027-12-04
 - [주석과 문서로 다음 에이전트에게 지시하지 않는다. 강제할 수 없기 때문이다](cards/environment/comments-are-not-enforceable.md): 에이전트는 주석을 옳은 일을 하지 않은 정당화에 쓴다. 지시형 주석은 체크로 옮기고, 코드로 표현할 수 없는 이유만 남긴다. · anti-pattern · environment, comments, rules · review_by 2027-03-04
 - [자동화하기 전에 내부 루프를 고친다. 슬롭을 자동화하면 슬롭이 늘어난다](cards/environment/fix-inner-loop-before-automating.md): 에이전트 1개의 결과물을 아직 손으로 고치고 있으면 자동화하지 않는다. 순서는 저장소 개선, 검증 수단, 자동화다. · principle · environment, automation, verification · review_by 2027-12-04
+
+## 에이전트 루프
+
+- [루프마다 스스로 확인하는 멈춤 숫자를 두고, 손으로 끄는 방법을 따로 둔다](cards/loops/loop-pauses-on-a-number.md): 열린 PR 수나 머지 충돌 수가 한도에 닿으면 루프가 새 일을 시작하지 않는다. 한도는 루프마다 정하고, 사람이 끄는 스위치를 따로 둔다. · pattern · loops, automation, backpressure, safety · review_by 2027-12-16
+- [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md): 두 루프가 같은 출력을 쓰면 서로 되돌리며 진동한다. 다른 루프는 읽기만 하고, 소유권을 나눌 수 없으면 충돌 수로 멈춘다. · principle · loops, multi-agent, ownership, automation · review_by 2027-12-16
+- [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md): 문서와 성능처럼 변경마다 보면 시야가 좁아지는 일은 전체를 목표로 하는 별도 루프로 뺀다. · principle · loops, automation, goal, scope · review_by 2027-12-16
+- [루프가 내보낸 결과의 사용 신호를 루프로 돌려보낸다. 만들기만 하는 루프는 열린 루프다](cards/loops/close-the-loop-with-usage-signal.md): 사용량, 버그, 로그처럼 믿는 신호로 시작한다. 완료 기준은 "머지됨" 이 아니라 신호가 기대대로 움직였는지다. · principle · loops, feedback, production, automation · review_by 2027-12-16
 
 ## 지식 베이스 만들기
 

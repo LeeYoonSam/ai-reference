@@ -37,5 +37,6 @@ superseded_by:
 
 - Lauren Tan 은 팀의 린트 규칙이 에이전트에게 근본 원인을 고치라고 알려 주는 도움이 되는 에러 메시지를 낸다고 말했다. 목적은 에이전트가 문제를 패치로 덮지 않게 하는 것이다. [▶ 08:55](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=535s)
 - 배경: 발표자는 주석으로 다음 에이전트에게 지시하는 방법을 믿을 수 없다고 말했다. 주석은 강제할 수 없기 때문이다. [▶ 08:41](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=521s)
+- 합의: Jon Williams 는 파일을 쓸 때마다 PostToolUse hook 이 린트를 돌리고, 에러 메시지를 프롬프트로 써 두어 에이전트가 같은 흐름에서 고친다고 적는다. 저자는 이것을 PR 전에 도는 가장 짧은 피드백 루프라고 부른다. 메시지에 근본 원인을 고치는 방법을 적는지는 이 원천에 없다. [Jon Williams 글](https://jonathannen.com/principles-of-loop-engineering/#7.-slow-feedback-makes-a-loop-unstable)
 - 메시지에 넣을 3가지 항목은 Aside 가 정리한 것이다. 발표자는 메시지의 구성을 말하지 않았다. 원칙의 2번째 문장은 이 카드의 추론이다.
 - 주의: 자동 생성 자막 기준이다.

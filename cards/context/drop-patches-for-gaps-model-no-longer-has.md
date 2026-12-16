@@ -61,6 +61,7 @@ superseded_by:
 - 글은 Claude Code 가 Claude Opus 5 와 Claude Fable 5 같은 모델에서 시스템 프롬프트의 80% 이상을 지웠고 코딩 평가에서 잴 수 있는 손실이 없었다고 적는다. [글](https://claude.dev/blog/unhobbling-agent-harnesses/)
 - 글은 이 지침을 명령으로 담았다고 적는다. Claude Code 지시문은 `/doctor prompt-audit`, 자체 하네스의 프롬프트는 `/claude-api prompt-audit`, 하네스 코드는 `/claude-api harness-audit` 이다. [글](https://claude.dev/blog/unhobbling-agent-harnesses/)
 - 합의: 관련 카드 `harness-guard-is-per-model` 은 하네스의 구성 요소가 모델마다 다른 산물이라고 하고 제거를 하나씩 재라고 한다. 관련 카드 `delegate-goal-not-task` 는 개별 작업 대신 목표를 주라고 한다. 관련 카드 `skill-half-life-try-plain-prompt` 는 스킬에 이전 세대 모델에 맞춘 지시가 들어간다고 한다.
+- 합의: Jon Williams 는 모델 출시마다 AI 의 실수가 옮겨 가서 지난 분기에 꼭 필요했던 hook 이 이번 분기에는 잡음이라고 적고, 도구를 만드는 만큼 쉽게 지운다고 적는다. [Jon Williams 글](https://jonathannen.com/principles-of-loop-engineering/#6.-a-loop-has-to-be-able-to-subtract) 이 원천은 프롬프트 문장이 아니라 hook 과 도구를 말한다.
 - 주의: 수치는 글이 "toy support-desk benchmark" 라고 부르는 벤치마크의 값이다. 다른 작업에서 같은 크기의 비용이 나는지는 이 원천에 없다. 글은 지침이 모든 하네스에 맞지 않을 수 있다고 적고, 적용 전과 후에 평가를 돌려 점수와 비용을 비교하라고 적는다.
 - 주의: 글이 피하라고 한 것은 중복된 검증 지시와 중간 품질 리뷰 단계다. 끝난 결과에 대한 검사는 글이 권한다. 그래서 이 카드는 끝난 결과를 다른 세션이 검증하는 카드 `grade-outside-session`, `adversarial-review-with-judge` 와, 검증하는 쪽을 프롬프트에 적으라는 카드 `name-workflow-shape-and-stop-condition` 과 충돌한다고 보지 않는다. 이 판단은 이 카드의 해석이다.
 - 주의: 원칙의 "4가지" 묶음과 프롬프트 문장은 이 카드가 글의 안티패턴 중 프롬프트 문장으로 나타나는 것을 골라 정리한 것이다. 글은 좁은 도구, 작은 토큰 예산, 시간 신호 없음도 안티패턴으로 든다. 글의 묶음으로는 부스터가 자원 신호 쪽, 의무 위임이 푸는 방법을 정해 주는 쪽에 있다. 근거 첫 줄의 인용은 글의 첫 묶음(검증 의식, 중간 리뷰, 추론 스캐폴드)에 대한 말이다.

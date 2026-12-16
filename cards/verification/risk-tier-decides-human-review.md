@@ -52,6 +52,7 @@ superseded_by:
 - 발표자는 자신은 Low 등급을 그냥 자동 머지한다고 덧붙였다. [▶ 11:35](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=695s)
 - 발표자는 모든 PR 을 먼저 Medium 으로 분류해 사람이 반드시 보게 하고, 데이터가 쌓이면 임계치를 조정하라고 권했다. [▶ 12:15](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=735s)
 - 발표자는 사람이 볼 것과 AI 에게 맡길 것을 나누고, 이 경계를 회사 안에서 합의해 두라고 말했다. [▶ 12:38](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=758s)
+- 합의: Jon Williams 의 자동 머지에서도 평가자가 PR 마다 몇 명이 봐야 하는지 정한다. 아키텍처, 보안, 인터페이스 변경은 사람을 기다린다. cold read 등급이 A 아래인 PR 은 자동 머지되지 않는다. [Jon Williams 글](https://jonathannen.com/principles-of-loop-engineering/#9.-make-sure-you-have-stop-triggers-and-a-kill-switch)
 - 주의: 발표자는 이 루브릭이 절대적인 점수표가 아니라고 말했다. 발표자가 웹 검색을 하고 직접 만든 것이다. [▶ 08:40](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=520s)
 - 주의: 발표자는 사람 검토를 생략하는 전제가 "리스크 스코어링이 정말 잘 되어 있다" 는 것이라고 말했다. [▶ 10:10](https://www.youtube.com/watch?v=Be5b6D1IoLI&t=610s)
 - 주의: 프롬프트 문장의 "가장 위험한 축이 전체 등급을 정한다" 는 Aside 의 보완이다. 발표자는 축의 점수를 합산한다. Aside 는 합산하면 큰 문제 1개가 작은 점수들에 묻힌다고 지적한다. Aside 는 LLM 의 판정이 실행마다 달라질 수 있다는 점도 지적한다.

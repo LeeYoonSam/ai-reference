@@ -46,6 +46,7 @@ superseded_by:
 - 글의 맺음말은 검증 계층을 판정받는 변경의 손이 닿지 않는 곳에 두라고 적는다. "Keep it out of reach of the changes they judge". [글](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
 - 글은 팀의 커밋 게이트를 적는다. 세션에 `/code-review` 나 `/verify` 가 없으면 커밋을 막을 수 있다. 커밋 메시지에 검증하지 않은 이유를 적을 수 있고, 세션 안에서 2번 막히면 다음 커밋은 통과시킨다. [글](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
 - 합의: 관련 카드 `grade-outside-session` 은 작업한 세션에게 채점을 맡기지 말라고 한다. 관련 카드 `correction-to-deterministic-check` 는 교정을 코드로 강제하는 체크로 바꾸라고 한다. 이 카드는 그 체크가 놓이는 자리를 말한다.
+- 합의: Jon Williams 의 글은 루프 설계 원칙으로 같은 분리를 든다. 글의 원칙 목록은 "The loop cannot rewrite its own instructions. Another loop can." 이라고 적고, 8절은 "But a supervisor loop can rewrite subordinate instructions." 라고 적는다. 지시를 바꾸는 루프는 그 지시를 따르는 루프와 다르고, PR 을 리뷰하는 에이전트는 그 PR 을 쓰지 않았다. [Jon Williams 글](https://jonathannen.com/principles-of-loop-engineering/#8.-the-loop-cannot-rewrite-its-own-instructions)
 - 주의: 글은 원인을 찾지 못한 불안정한 테스트는 Claude 가 지우고 이유를 적는다고 한다. 이 카드의 프롬프트 문장은 검사를 고치거나 지우지 말고 멈추라고 한다. 사람에게 넘기는 쪽을 고른 것은 이 카드의 해석이다.
 - 주의: 글은 Claude Code 팀의 운영 방식을 적은 것이다. 이 방식의 효과를 잰 값은 이 원천에 없다.
 - 주의: 프롬프트 문장으로 막는 것은 강제가 아니다. 글의 방법은 브랜치와 게이트로 강제하는 것이다.
