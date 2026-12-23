@@ -30,7 +30,6 @@ Checks in --check mode:
 Warnings (printed, never a failure, so time alone never blocks a commit):
   - An active card whose review_by date has passed.
   - An experiment in log.md whose end date has passed with no experiment-result line.
-  - No feed-check line in log.md for more than 7 days, while the weekly-feed-check experiment is open.
 
 Checks 6 to 8 turn prose rules from CLAUDE.md and DESIGN.md into deterministic checks.
 Each message says what to do instead, because an agent reads the message and acts on it.
@@ -505,27 +504,6 @@ def overdue_experiments() -> list[str]:
     ]
 
 
-FEED_CHECK = re.compile(r"^(\d{4}-\d{2}-\d{2}) feed-check \|")
-FEED_EXPERIMENT = "weekly-feed-check"
-
-
-def overdue_feed_check() -> list[str]:
-    """Warn when the weekly feed check is more than 7 days old. Counts from the experiment start when no check exists."""
-    log = ROOT / "log.md"
-    if not log.exists():
-        return []
-    lines = log.read_text(encoding="utf-8").splitlines()
-    started = [m.group(1) for m in map(EXPERIMENT.match, lines) if m and m.group(2) == FEED_EXPERIMENT]
-    dropped = any(m and m.group(1) == FEED_EXPERIMENT and "폐기" in line for line in lines for m in [EXPERIMENT_RESULT.match(line)])
-    if not started or dropped:
-        return []
-    last = max([m.group(1) for m in map(FEED_CHECK.match, lines) if m] + started)
-    days = (date.today() - date.fromisoformat(last)).days
-    if days <= 7:
-        return []
-    return [f"log.md: the last feed check was {days} days ago ({last}). Run python3 scripts/check_feeds.py and follow DESIGN.md section 12.4."]
-
-
 def main() -> int:
     check_only = "--check" in sys.argv[1:]
     texts = {}
@@ -542,7 +520,7 @@ def main() -> int:
     if not check_only:
         return 0
     problems = check(texts)
-    for w in overdue_cards() + overdue_experiments() + overdue_feed_check():
+    for w in overdue_cards() + overdue_experiments():
         print(f"docs check: warning: {w}", file=sys.stderr)
     for p in problems:
         print(f"docs check: {p}", file=sys.stderr)

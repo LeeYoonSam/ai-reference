@@ -283,7 +283,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 
 1. Each card has `half_life` and `review_by`. `short` means three months. `medium` and `long` mean twelve months.
 2. When you change your main model, compare the `short` cards again, with and without the card. If the plain prompt does as well or better, set the card `status` to `retired`. Do not delete the file.
-3. Once a week, tell Claude "피드 확인해줘", which means "check the feeds". Claude runs `python3 scripts/check_feeds.py`, reads the new items in the Claude Code changelog and the Claude Platform release notes, and asks whether to set the affected cards to `needs-review`. Items are not stored. The check warns after seven days. The steps are in [DESIGN.md](DESIGN.md) section 12.4.
+3. When you want to check for changes, tell Claude "피드 확인해줘", which means "check the feeds". Claude runs `python3 scripts/check_feeds.py`, reads the new items in the Claude Code changelog and the Claude Platform release notes, and asks whether to set the affected cards to `needs-review`. Items are not stored. There is no schedule and no reminder. The steps are in [DESIGN.md](DESIGN.md) section 12.4.
 4. Add any other new source with `/aside` when you find one.
 5. Treat summary channels as discovery tools only. Cards cite the original speaker or document.
 
@@ -294,7 +294,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | Before you delegate a task | Type `/ref <task description>`. If you already have a plan, type `/plan-check`. |
 | When a task is finished | Tell Claude "ref-verifier 로 검증해줘". |
 | Before and after you change machines | Run `python3 scripts/install.py --sync`. |
-| Once a week | Tell Claude "피드 확인해줘". After seven days, a reminder keeps showing until you do it: when a session starts in this repository, and when you call `/ref` or `/plan-check` in any project. |
+| When you want to check for changes to Claude Code or the models | Tell Claude "피드 확인해줘". |
 | When the check prints a `review_by` warning | Ask Claude to check that card against its source again. If the card is still correct, Claude moves `valid_as_of` and `review_by`. If it is wrong, Claude sets `status` to `deprecated`. |
 | When `/ref` proposes `needs-review` | If you agree, the card goes back for review. Check it against its source again, as above. |
 | When more than 100 cards are active | The check fails. Set one existing card to `retired` or `deprecated` for each new card. The check lists candidates: cards never picked in 10 or more recommendations since 2026-12-16. |
@@ -302,7 +302,7 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | On the day you change your main model, and each quarter | Compare the `short` cards again. Run `/doctor prompt-audit` to find old instructions. |
 | On an experiment end date (the first is 2027-01-04) | Run `--sync` on every machine. Then tell Claude "실험 판정해줘", which means "judge the experiments". Claude counts the lines in `log.md` and proposes to keep or drop each experiment. After you decide, Claude writes the `experiment-result` lines. The criteria for each experiment are in its `experiment` and `experiment-note` lines in `log.md`. |
 
-Apart from the feed check, check warnings show only at commit time. Nothing reminds you of the monthly and quarterly tasks.
+Check warnings show only at commit time. Nothing reminds you of the feed check or the monthly and quarterly tasks.
 
 ## Card format
 
@@ -379,7 +379,7 @@ The check fails in these cases:
 7. `index.md` has no "where to start" map, or the map names a card that does not exist.
 8. `CLAUDE.md` imports a card with `@`, or git tracks a file under `raw/`.
 
-The check also prints three kinds of warning: a card whose `review_by` date has passed, an experiment past its end date with no result line, and a feed check that is more than seven days old. A warning does not stop a commit.
+The check also prints two kinds of warning: a card whose `review_by` date has passed, and an experiment past its end date with no result line. A warning does not stop a commit.
 
 Checks 6 to 8 turn prose rules into deterministic checks. [DESIGN.md](DESIGN.md) section 18 lists each rule and what enforces it.
 
@@ -538,7 +538,6 @@ This section is generated. It always matches the repository.
 |---|---|
 | Phase 1, done | Source folder, conversion, first cards, `/ref`, `/aside`, docs automation |
 | 2026-12-04 to 2027-01-04 | Experiments: `/ref` in every project, usage log, in-session comparison, `/plan-check`, `ref-verifier`, log sync between machines |
-| 2026-12-04 to 2027-01-29 | Experiment: weekly check of two feeds |
 | 2027-01-04 | Count the log lines and keep or drop each experiment. The steps are in the "When to do what" section. |
 | From 2026-12-11 | The direction is narrowed to a reference library. New knowledge goes into cards, and no skill behavior is added until the 2027-01-04 decision. See [DESIGN.md](DESIGN.md) section 19.10. |
 | Not decided | What to do when the recommended prompt never wins, and a fixed task set. See [DESIGN.md](DESIGN.md) section 19.7. |
@@ -555,7 +554,7 @@ This section is generated. It always matches the repository.
 - The link in the personal skills folder is confirmed on one Mac only. No official documentation sentence that guarantees it was found.
 - The rule against role sentences differs from Anthropic's prompting guide. It will be decided again after a comparison.
 - With several machines, `log.md` grows separately on each. The logs merge only when you run `install.py --sync`. A machine that did not pull recommends old cards.
-- The experiment end date and `review_by` warnings show only at commit time. The feed check reminder shows when you open this repository or call `/ref` or `/plan-check`. To show it at session start in other projects too, add `python3 -I <repo>/scripts/check_feeds.py --due-hook --outside-repo` to a SessionStart hook in `~/.claude/settings.json` yourself. The install script does not change that file.
+- The experiment end date and `review_by` warnings show only at commit time.
 
 ## References
 
