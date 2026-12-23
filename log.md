@@ -102,3 +102,18 @@
 2026-12-16 plan-check | check-lives-outside-the-change,keep-conflicts-and-superseded-values,risk-tier-decides-human-review,comments-are-not-enforceable | 밖 | 지적 4 | 반영 4
 2026-12-16 plan-check | grade-outside-session,review-verification-artifacts,check-lives-outside-the-change,absence-claim-is-a-hypothesis,codebase-is-the-largest-input | 밖 | 지적 5 | 반영 5
 2026-12-16 plan-check | absence-claim-is-a-hypothesis,check-lives-outside-the-change,grade-outside-session,open-raw-data-and-computer,codebase-is-the-largest-input,check-what-ran-not-what-was-described,review-verification-artifacts | 밖 | 지적 4 | 반영 4
+2026-12-16 plan-check | correction-to-deterministic-check,check-lives-outside-the-change,review-verification-artifacts,check-what-ran-not-what-was-described,grade-outside-session | 밖 | 지적 5 | 반영 5
+2026-12-17 recommend | open-raw-data-and-computer,check-what-ran-not-what-was-described,absence-claim-is-a-hypothesis,keep-conflicts-and-superseded-values,provenance-on-every-fact,lead-with-outcome | 밖
+2026-12-17 recommend | name-workflow-shape-and-stop-condition,open-raw-data-and-computer,absence-claim-is-a-hypothesis,grade-outside-session,review-verification-artifacts,check-what-ran-not-what-was-described,adversarial-review-with-judge,agent-report-outcome-first | 밖
+2026-12-18 recommend | correction-to-deterministic-check,comments-are-not-enforceable,feedback-to-rules,absence-claim-is-a-hypothesis,provenance-on-every-fact,keep-conflicts-and-superseded-values,open-raw-data-and-computer,drop-patches-for-gaps-model-no-longer-has,grade-outside-session,layout-for-reader-who-pays-by-line | 밖
+2026-12-18 verify | 밖 | 주장 112 | 틀림 8 | 확인 못 함 6
+2026-12-21 verify | 밖 | 주장 30 | 틀림 6 | 확인 못 함 2
+2026-12-21 recommend | delegate-goal-not-task,open-raw-data-and-computer,automerge-starts-as-dry-run,absence-claim-is-a-hypothesis,review-verification-artifacts,one-writer-per-loop-output | 밖
+2026-12-21 refine | delegate-goal-not-task,open-raw-data-and-computer,automerge-starts-as-dry-run,absence-claim-is-a-hypothesis,review-verification-artifacts,one-writer-per-loop-output | 밖
+2026-12-21 refine | delegate-goal-not-task,open-raw-data-and-computer,automerge-starts-as-dry-run,absence-claim-is-a-hypothesis,review-verification-artifacts,one-writer-per-loop-output | 밖
+2026-12-21 verify | 밖 | 주장 15 | 틀림 3 | 확인 못 함 1
+2026-12-22 verify | 밖 | 주장 13 | 틀림 1 | 확인 못 함 0
+2026-12-23 recommend | delegate-goal-not-task,open-raw-data-and-computer,absence-claim-is-a-hypothesis,provenance-on-every-fact,lead-with-outcome | 밖
+2026-12-23 recommend | correction-to-deterministic-check,error-message-points-to-root-cause,check-what-ran-not-what-was-described,extract-then-verify-then-organize | 밖
+2026-12-23 feed-check | 새 항목 38 | grade-reviewer-against-real-outcomes,check-model-default-before-format-rules
+2026-12-23 experiment-result | weekly-feed-check | 폐기 | 소유자가 종료일보다 먼저 판정했다. 그때까지 feed-check 3건, needs-review 로 바꾼 카드 2장이다. 주 1회 주기와 알림을 지우고, 확인은 사용자가 "피드 확인해줘" 라고 할 때만 한다. check_feeds.py 와 feed-check 줄은 남긴다
