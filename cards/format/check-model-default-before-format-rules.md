@@ -13,7 +13,7 @@ valid_as_of: 2026-10-30
 model_context: Claude Fable 5.1, Claude Opus 5
 half_life: short
 review_by: 2027-01-30
-status: active
+status: needs-review
 superseded_by:
 ---
 ## 원칙

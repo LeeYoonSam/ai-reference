@@ -13,7 +13,7 @@ valid_as_of: 2026-12-11
 model_context: 글은 모델 이름을 들지 않는다. Code Review 와 Claude Approvals(beta)를 든다
 half_life: medium
 review_by: 2027-12-11
-status: active
+status: needs-review
 superseded_by:
 ---
 ## 원칙
