@@ -44,6 +44,7 @@ superseded_by:
 - 펠릭스는 다음에 어떤 결과가 나오길 바라는지 생각하고, 그 목표를 모델에 계속 주라고 말했다. [▶ 34:51](https://www.youtube.com/watch?v=gV0CtvIX5zk&t=2091s)
 - 펠릭스는 Claude 에게 "돈이나 벌어라" 라고만 하면 아직 큰 성과가 나지 않는다고 말했다. 그 한계에 부딪히면 최전선에 있다는 뜻이라고 말했다. [▶ 35:12](https://www.youtube.com/watch?v=gV0CtvIX5zk&t=2112s)
 - 블로그 원문은 크래시 사례를 "Eventually I asked Claude to simply keep our apps crash-free." 로 쓴다. 블로그는 분기 보고를 3층으로 올리는 예도 든다. 1층 문장은 "Tell me what changed this quarter, why, and what we should do about it." 이다. 블로그는 "Claude, go make money" 가 2026년에는 대부분의 사업에서 그것만으로 통하지 않는다고 쓴다. 블로그는 모델이 강해질수록 더 높은 추상 수준에서 일한다고 쓴다. [Felix 블로그](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+- 합의: Boris Cherny 는 단계별 지시 대신 동료에게 하듯 높은 수준의 프롬프트를 주라고 적는다. 좋은 예는 "fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly." 다. [6/, 2026-12-23](https://x.com/bcherny/status/2135821793848156191)
 
 ## 지난 방식
 

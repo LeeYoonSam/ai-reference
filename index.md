@@ -7,7 +7,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 작업 종류마다 먼저 열 카드다. 아래 이름은 카드 id 다. 전체 목록은 그 아래 분류에 있다.
 
 - 일을 맡기는 프롬프트를 쓴다: `delegate-goal-not-task`, `deeper-not-bigger`, `open-raw-data-and-computer`, `show-real-limits-avoid-undersized-budgets`
-- 결과를 검증한다: `grade-outside-session`, `review-verification-artifacts`, `check-what-ran-not-what-was-described`
+- 결과를 검증한다: `grade-outside-session`, `review-verification-artifacts`, `check-what-ran-not-what-was-described`, `verify-skill-in-each-repo`
 - 코드 리뷰를 자동화한다: `self-review-before-pr-then-ci-review`, `risk-tier-decides-human-review`, `automerge-starts-as-dry-run`, `grade-reviewer-against-real-outcomes`, `tune-one-reviewer-before-stacking`
 - 에이전트가 같은 실수를 반복한다: `correction-to-deterministic-check`, `codebase-is-the-largest-input`, `feedback-to-rules`
 - 문서 묶음을 정리본이나 위키로 만든다: `extract-then-verify-then-organize`, `provenance-on-every-fact`, `keep-conflicts-and-superseded-values`
@@ -15,6 +15,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - 답변과 보고의 형식을 정한다: `lead-with-outcome`, `agent-report-outcome-first`, `readability-over-brevity`, `check-model-default-before-format-rules`
 - 큰 작업을 워크플로우로 맡길지 정한다: `workflow-only-when-one-context-breaks`, `name-workflow-shape-and-stop-condition`, `workflow-small-slice-and-budget-first`
 - 여러 에이전트나 자동화를 만든다: `fix-inner-loop-before-automating`, `adversarial-review-with-judge`, `source-text-is-data-not-instructions`, `check-lives-outside-the-change`
+- 새 저장소에서 Claude 가 일할 준비를 한다: `verify-skill-in-each-repo`, `principles-and-threat-model-in-repo`, `wrong-call-means-missing-context`
 - 일정이나 이벤트로 계속 도는 에이전트 루프를 설계한다: `one-measurable-purpose-per-loop`, `one-writer-per-loop-output`, `loop-pauses-on-a-number`, `close-the-loop-with-usage-signal`, `check-lives-outside-the-change`
 
 ## 맡기는 방식
@@ -27,6 +28,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [워크플로우는 한 컨텍스트가 무너질 작업에만 쓴다. 보통 작업에는 쓰지 않는다](cards/delegation/workflow-only-when-one-context-breaks.md): 항목이 많다, 만든 쪽이 검증한다, 턴이 길어 제약을 잊는다 중 하나가 예상될 때만 워크플로우를 쓴다. 아니면 세션 1개로 한다. · principle · delegation, workflow, multi-agent, cost · review_by 2027-12-11
 - [워크플로우를 맡길 때 모양과 멈춤 조건을 프롬프트에 적는다](cards/delegation/name-workflow-shape-and-stop-condition.md): 프롬프트에 나눌 단위, 검증하는 쪽, 멈춤 조건, 쓰기 격리를 적는다. 모양은 패턴 6개에서 고른다. 스크립트는 Claude 가 쓴다. · pattern · delegation, workflow, multi-agent, verification · review_by 2027-03-11
 - [큰 워크플로우는 작은 조각으로 먼저 돌리고 크기와 예산을 프롬프트에 적는다](cards/delegation/workflow-small-slice-and-budget-first.md): 폴더 1개나 좁은 질문으로 먼저 돌려 토큰 사용량을 본다. 에이전트 수, 토큰 예산, 작은 모델을 쓸 단계를 적는다. · pattern · delegation, workflow, cost, scope · review_by 2027-03-11
+- [최적화는 목표 숫자를 주고 닿을 때까지 재고 고치게 한다](cards/delegation/numeric-target-keep-iterating.md): 방법 대신 숫자와 멈출 때를 준다. 재는 명령이 없으면 그것부터 만들게 한다. · prompt · delegation, optimization, goal, verification · review_by 2027-03-24
 
 ## 검증과 리뷰
 
@@ -43,6 +45,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [리뷰어와 위험 분류기는 리뷰 코멘트가 아니라 실제 사고와 revert 로 채점한다](cards/verification/grade-reviewer-against-real-outcomes.md): 지난 사고, revert, fix-forward 로 평가 세트를 만든다. 문제없이 남은 변경을 대조군으로 넣고, 조율 세트와 시험 세트를 나눈다. · pattern · verification, review, evals, risk · review_by 2027-12-11
 - [검사는 판정받는 변경이 고칠 수 없는 곳에 둔다](cards/verification/check-lives-outside-the-change.md): 변경을 통과시키는 규칙은 변경이 손댈 수 없는 곳에서 읽는다. 리뷰 결과는 리뷰한 커밋에 묶는다. · principle · verification, review, rules, safety · review_by 2027-12-11
 - [리뷰어를 더 쌓기 전에 1차 리뷰어를 조율하고, 라운드는 앞 라운드 위에 쌓는다](cards/verification/tune-one-reviewer-before-stacking.md): 놓친 사례에서 규칙을 뽑아 리뷰어의 지침 파일에 넣는다. 다음 라운드는 앞 라운드의 결과를 받아서 본다. · pattern · verification, review, rules, cost · review_by 2027-12-11
+- [저장소마다 끝까지 실행해 보는 방법을 verify skill 로 적어 둔다](cards/verification/verify-skill-in-each-repo.md): 실행 위치, 빌드, 깨뜨려 볼 방법, 보고할 것을 `.claude/skills/verify/SKILL.md` 에 짧게 적는다. 절차는 저장소마다 다르므로 공통 skill 로 합치지 않는다. · pattern · verification, runtime-verification, skill · review_by 2027-12-24
 
 ## 컨텍스트, skill, 작업 이어 가기
 
@@ -54,6 +57,8 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md): 에이전트를 감싼 코드와 규칙은 모델마다 다른 산물이다. 구성 요소마다 출처를 묻고, 제거는 가설로 하나씩 평가로 잰다. 테스트와 권한 게이트는 남긴다. · principle · context, harness, half-life, verification · review_by 2027-12-04
 - [옛 모델의 빈틈을 메우던 문장을 프롬프트에서 뺀다. 재확인 의식, 부스터, 추론 지시, 의무 위임이다](cards/context/drop-patches-for-gaps-model-no-longer-has.md): "다시 확인해", IMPORTANT, 추론을 써 내라는 지시, 반드시 위임하라는 지시를 뺀다. 목표, 이유, 완료 기준을 적고 끝난 결과를 검사한다. · anti-pattern · context, prompt, harness, half-life, cost · review_by 2027-03-11
 - [실제 시간과 토큰 한도를 보여 주고 빨리 끝낼지 다 쓸지 말한다. 너무 작은 예산은 일을 일찍 멈추게 할 수 있다](cards/context/show-real-limits-avoid-undersized-budgets.md): 한도의 실제 값과 우선순위를 프롬프트에 적는다. 강제되는 한도는 안전장치로 남긴다. · pattern · context, prompt, harness, cost, budget · review_by 2027-03-11
+- [제품 원칙, 디자인 원칙, 위협 모델을 저장소에 문서로 둔다](cards/context/principles-and-threat-model-in-repo.md): Claude 가 짐작하던 판단 기준을 문서로 준다. 위협 모델이 없으면 Claude 가 최악을 가정해 과하게 막을 수 있다. · pattern · context, principles, security, docs · review_by 2027-12-24
+- [틀린 판단을 보면 어떤 컨텍스트가 있었어야 했는지 묻고 그 도구를 준다](cards/context/wrong-call-means-missing-context.md): 프롬프트를 길게 고치기 전에 무엇을 알았다면 더 잘했을지 묻는다. 답이 데이터나 문서이면 그것을 연결한다. · principle · context, tools, mcp, feedback · review_by 2027-12-24
 
 ## HR 업무 자동화 사례
 
@@ -88,6 +93,7 @@ Claude 는 이 파일을 가장 먼저 읽는다. 카드마다 1줄이다. 형�
 - [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md): 두 루프가 같은 출력을 쓰면 서로 되돌리며 진동한다. 다른 루프는 읽기만 하고, 소유권을 나눌 수 없으면 충돌 수로 멈춘다. · principle · loops, multi-agent, ownership, automation · review_by 2027-12-16
 - [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md): 문서와 성능처럼 변경마다 보면 시야가 좁아지는 일은 전체를 목표로 하는 별도 루프로 뺀다. · principle · loops, automation, goal, scope · review_by 2027-12-16
 - [루프가 내보낸 결과의 사용 신호를 루프로 돌려보낸다. 만들기만 하는 루프는 열린 루프다](cards/loops/close-the-loop-with-usage-signal.md): 사용량, 버그, 로그처럼 믿는 신호로 시작한다. 완료 기준은 "머지됨" 이 아니라 신호가 기대대로 움직였는지다. · principle · loops, feedback, production, automation · review_by 2027-12-16
+- [미루는 유지보수 일을 목록으로 만들어 주 단위 예약 작업에 맡긴다](cards/loops/weekly-maintenance-list.md): 죽은 코드, flaky 테스트, CI 속도, 번들 크기, 낡은 문서처럼 매주 할 일을 고른다. 클라우드 예약 작업은 GitHub 저장소가 필요하다. · case · loops, automation, maintenance, schedule · review_by 2027-03-24
 
 ## 지식 베이스 만들기
 
