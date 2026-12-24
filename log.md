@@ -117,3 +117,10 @@
 2026-12-23 recommend | correction-to-deterministic-check,error-message-points-to-root-cause,check-what-ran-not-what-was-described,extract-then-verify-then-organize | 밖
 2026-12-23 feed-check | 새 항목 38 | grade-reviewer-against-real-outcomes,check-model-default-before-format-rules
 2026-12-23 experiment-result | weekly-feed-check | 폐기 | 소유자가 종료일보다 먼저 판정했다. 그때까지 feed-check 3건, needs-review 로 바꾼 카드 2장이다. 주 1회 주기와 알림을 지우고, 확인은 사용자가 "피드 확인해줘" 라고 할 때만 한다. check_feeds.py 와 feed-check 줄은 남긴다
+2026-12-24 plan-check | check-what-ran-not-what-was-described,check-lives-outside-the-change,review-verification-artifacts | 밖 | 지적 4 | 반영 4
+2026-12-24 recommend | delegate-goal-not-task,feedback-to-rules,correction-to-deterministic-check,drop-patches-for-gaps-model-no-longer-has,harness-guard-is-per-model,check-what-ran-not-what-was-described,extract-then-verify-then-organize | 밖
+2026-12-24 ingested | x-bcherny-how-i-use-claude-code | 2026-12-23_boris-cherny_how-i-use-claude-code | 5 | 스레드 14개 글. 기존 카드 2장(delegate-goal-not-task, set-absurd-goal)에 합의 줄을 더함. HTML 이 없어 text.txt 로 저장함
+2026-12-24 experiment-note | 전체 | 실험 등록 절차를 끝낸다. 결과 줄이 없는 실험 8개는 판정하지 않고 닫는다. 정리는 /tidy 로 한다(소유자 결정, DESIGN.md 19.3절)
+2026-12-24 verify | 안 | 주장 80 | 틀림 15 | 확인 못 함 2
+2026-12-24 verified | notes 2026-12-23_boris-cherny_how-i-use-claude-code 와 카드 5장, 기존 카드 2장에 더한 줄 | ref-verifier 가 raw 의 text.txt, 이미지, 공식 문서와 대조. 주장 80 | 틀림 15 를 고침: 사실이나 단서 8, 표시 없는 해석 7. 확인 못 함 2 는 링크를 바꾸고 시험하지 않았다고 적음. 고친 뒤 다시 대조하지는 않음
+2026-12-24 researched | research/2026-12-24_공통-skill-확장 | 카드 0장 | 공통 skill 2개(/project-setup, /tidy)를 더하고 실험 등록을 없앰. DESIGN.md 19절

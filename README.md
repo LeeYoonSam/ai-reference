@@ -7,7 +7,7 @@ This repository is a personal library of methods for delegating work to Claude a
 <!-- AUTO:stats -->
 | Sources | Cards | Skills | Last ingest |
 |---|---|---|---|
-| 12 | 57 (Delegation 8, Verification and review 13, Context, skills, handoff 8, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6, Agent loops 4) | 3 | 2026-12-16 |
+| 13 | 62 (Delegation 9, Verification and review 14, Context, skills, handoff 10, HR automation cases 4, Answer format 8, Agent environment 6, Building a knowledge base 6, Agent loops 5) | 6 | 2026-12-24 |
 <!-- /AUTO:stats -->
 
 ## Why this project exists
@@ -32,7 +32,7 @@ The full design is in [DESIGN.md](DESIGN.md). This section summarizes it.
 - **Do not force cards on the model.** A recommended prompt never pastes card text. Old instructions can hurt newer models.
 - **Compare with a plain prompt when you ask.** `/ref 비교 <task>` writes a plain prompt without cards and compares the two results. When the same card is on the losing or tied side twice, the card goes back for review.
 - **Grade outside the session.** A separate session checks the work. The session that made the work does not grade itself. The in-session comparison in `/ref` is weaker than this principle, because the same session rules load on both sides.
-- **Add features only when needed.** New knowledge goes into cards, and the skills stay small. Automation, mods, and plugins come later, when a real need appears.
+- **Add quickly, then fix or remove by use.** Skills, features, and rules go in without a registration step. `/tidy` shows what to fix or remove. A shared skill holds only the procedure. What differs by project stays in that project.
 
 ### Two jobs of /ref
 
@@ -141,13 +141,13 @@ When the same card appears twice in a comparison that the plain prompt won or ti
 | `DESIGN.md` | Design document. The source of truth for all rules. |
 | `CLAUDE.md` | Rules Claude follows in every session in this repository. |
 | `index.md` | One line per card. Claude reads this first. |
-| `log.md` | Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
+| `log.md` | Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check). |
 | `notes/` | Normalized notes. One per source. |
 | `cards/` | Cards. One principle, pattern, prompt, or case per file. |
 | `templates/` | Aside request templates used by /aside. |
 | `scripts/` | Conversion, documentation, install, and feed-check scripts. |
 | `research/` | Deep-research notes and reports behind the design. |
-| `.claude/` | Claude Code skills (/ref, /plan-check, /aside) and the ref-verifier agent. |
+| `.claude/` | Claude Code skills and agents. The Skills table below lists them. |
 | `.githooks/` | Git hooks. pre-commit regenerates and checks the docs. |
 | `.github/` | CI workflow that runs the docs check on GitHub. |
 | `.gitignore` | Keeps raw/ and site/ out of git. |
@@ -178,7 +178,7 @@ When the same card appears twice in a comparison that the plain prompt won or ti
    cd ~/Documents/ai-reference
    ```
 
-2. Run the install script. It links `/ref`, `/plan-check`, and the `ref-verifier` agent into your personal Claude folder and turns on the git hooks. The pre-commit hook keeps the README files current.
+2. Run the install script. It links the shared skills and the agent into your personal Claude folder and turns on the git hooks. The pre-commit hook keeps the README files current.
 
    ```bash
    python3 scripts/install.py
@@ -191,13 +191,13 @@ When the same card appears twice in a comparison that the plain prompt won or ti
    ```
 
 4. You do not have to prepare `raw/`. A source stays only on the machine that brought it in. The skills and the notes still work without `raw/`. Note images do not show. To check a card against its source again, open the source link on the card.
-5. Open a new Claude Code session in any project and type `/ref` or `/plan-check`. Use `/aside` only in a session opened in this repository folder.
+5. Open a new Claude Code session in any project and type `/ref`. Use `/aside` only in a session opened in this repository folder.
 
 You can clone to any path. `/ref` finds the repository that holds its own file.
 
 ### Use the skills from other repositories
 
-The install script creates three links: `~/.claude/skills/ref`, `~/.claude/skills/plan-check`, and `~/.claude/agents/ref-verifier.md`. A link is not a copy. So after `git pull` in this repository, every project sees the new cards from the next session. If you have several machines, clone and run the script once on each.
+The install script links every skill in `.claude/skills/` and every agent in `.claude/agents/` into `~/.claude`. It leaves out `aside`, `verify`, and `run-*`, which belong to this repository. To add a skill, create its folder and run the script. To remove one, delete the folder and run the script again. Links to other repositories stay as they are. A link is not a copy. So after `git pull` in this repository, every project sees the new cards from the next session. If you have several machines, clone and run the script once on each.
 
 ```bash
 python3 scripts/install.py --check          # show the state
@@ -233,23 +233,21 @@ Write the task as it is. You do not need the word `추천`, which means "recomme
 
 Claude returns three things:
 
-1. A recommended prompt. Using five areas (delegation, context, verification, output format, and the task's own topic) as a frame, Claude scores every card in the index on two scales: impact (0 to 2) and specificity (0 or 1). It uses only cards with impact 2, ten at most. Being on the map at the top does not add to the score. This is an experiment that started on 2026-12-16.
+1. A recommended prompt. Using five areas (delegation, context, verification, output format, and the task's own topic) as a frame, Claude scores every card in the index on two scales: impact (0 to 2) and specificity (0 or 1). It uses only cards with impact 2, ten at most. Being on the map at the top does not add to the score.
 2. The IDs of the cards it used, with their area names, and up to three near-miss cards. Ask for one and Claude adds it.
-3. The result of the task. Claude does the task with the recommended prompt in the same turn. This is an experiment that started on 2026-12-09.
+3. The result of the task. Claude does the task with the recommended prompt in the same turn.
 
 To get the prompt without the work, say so in the request, for example `프롬프트만 줘` ("give me the prompt only").
 
 The skill adds a `recommend` line to `log.md` with the card IDs. You do not have to write it.
 
-If you asked for the prompt only and then add a condition or another prompt in the same session, Claude revises the recommended prompt without a new `/ref` call. It shows the full revised prompt and what changed, and adds a `refine` line to `log.md`. It picks cards again only when the kind of task changes. This is an experiment that started on 2026-12-07.
+If you asked for the prompt only and then add a condition or another prompt in the same session, Claude revises the recommended prompt without a new `/ref` call. It shows the full revised prompt and what changed, and adds a `refine` line to `log.md`. It picks cards again only when the kind of task changes.
 
 To compare, call `/ref 비교 <task>`. The skill writes the recommended prompt and a plain prompt without cards, and runs each in a fresh subagent. Two judge subagents decide without knowing which prompt used cards. They see the two results in opposite orders. If the two verdicts differ, the result is a tie. You confirm the verdict, and the skill adds a `compare` line to `log.md`. This works only for tasks whose result is one text, such as a plan or a draft. If you ran the recommended prompt and your own prompt yourself in fresh sessions, tell the skill with `/ref 비교 결과 추천 승`. The skill writes the line.
 
 `/ref` runs only when you type it. Claude does not start it by itself. After you run the install script, `/ref` works in every project. Use `/aside` only in a session opened in this repository folder, because the install script does not link `/aside`.
 
 ### Check a plan and verify a result
-
-Both are experiments that started on 2026-12-04. `ref-verifier` ran once on that day. `/plan-check` has no usage record yet.
 
 ```text
 /plan-check
@@ -259,6 +257,20 @@ Both are experiments that started on 2026-12-04. `ref-verifier` ran once on that
 `/plan-check` compares a plan or a delegation prompt with the cards and points out up to five gaps. Each point names the card ID behind it. It does not rewrite the plan. After you choose the numbers to apply, the skill adds a `plan-check` line to `log.md`.
 
 `ref-verifier` is a verification agent. In a fresh context, it checks the report of a finished task against the files, the run records, and the sources. It returns only the claims that are wrong or that it could not confirm. It does not edit files. Tell Claude "ref-verifier 로 검증해줘", which means "verify with ref-verifier". Claude can also call it by itself before it reports a task as done. The agent adds a `verify` line to `log.md`.
+
+### Set up a project and clean up skills
+
+```text
+/project-setup
+/tidy
+/tidy ref
+```
+
+`/project-setup` writes down what Claude would otherwise guess in a personal repository: product principles and a threat model, the wrap-up order (check, commit, push, deploy), and how to run the app end to end. It points to documents that already exist instead of writing new ones. It shows the list of files and asks before it writes. In a team repository it only reports.
+
+`/tidy` counts how often each personal skill and agent was used, and reads what you said right after each use. It proposes keep, fix, hide, or remove, with the evidence. It changes only what you choose. A low count alone is not a reason to remove, because the records are incomplete.
+
+Both run only when you type them.
 
 ### Add a new video or article
 
@@ -298,11 +310,11 @@ Note images use relative paths into `raw/`. They show in Obsidian. They do not s
 | When the check prints a `review_by` warning | Ask Claude to check that card against its source again. If the card is still correct, Claude moves `valid_as_of` and `review_by`. If it is wrong, Claude sets `status` to `deprecated`. |
 | When `/ref` proposes `needs-review` | If you agree, the card goes back for review. Check it against its source again, as above. |
 | When more than 100 cards are active | The check fails. Set one existing card to `retired` or `deprecated` for each new card. The check lists candidates: cards never picked in 10 or more recommendations since 2026-12-16. |
-| Once a month | Run `/skill-doctor` in Claude Code to find skills that you do not use. |
+| When skills or rules pile up | Type `/tidy`. Claude shows what to fix, hide, or remove, with evidence. You choose. |
+| When you start using Claude in a personal repository | Type `/project-setup` in that repository. |
 | On the day you change your main model, and each quarter | Compare the `short` cards again. Run `/doctor prompt-audit` to find old instructions. |
-| On an experiment end date (the first is 2027-01-04) | Run `--sync` on every machine. Then tell Claude "실험 판정해줘", which means "judge the experiments". Claude counts the lines in `log.md` and proposes to keep or drop each experiment. After you decide, Claude writes the `experiment-result` lines. The criteria for each experiment are in its `experiment` and `experiment-note` lines in `log.md`. |
 
-Check warnings show only at commit time. Nothing reminds you of the feed check or the monthly and quarterly tasks.
+Check warnings show only at commit time. Nothing reminds you of the feed check, `/tidy`, or the quarterly tasks.
 
 ## Card format
 
@@ -379,7 +391,7 @@ The check fails in these cases:
 7. `index.md` has no "where to start" map, or the map names a card that does not exist.
 8. `CLAUDE.md` imports a card with `@`, or git tracks a file under `raw/`.
 
-The check also prints two kinds of warning: a card whose `review_by` date has passed, and an experiment past its end date with no result line. A warning does not stop a commit.
+The check also prints a warning for each card whose `review_by` date has passed. A warning does not stop a commit.
 
 Checks 6 to 8 turn prose rules into deterministic checks. [DESIGN.md](DESIGN.md) section 18 lists each rule and what enforces it.
 
@@ -408,6 +420,7 @@ This section is generated. It always matches the repository.
 | 2026-12-08 | Anthropic | [Our PRs doubled every 45 days: 사람이 볼 변경을 결과 데이터로 정한 과정](notes/2026-12-08_anthropic_prs-doubled-code-review.md) | `web-anthropic-prs-doubled-code-review` | 1 |
 | 2026-12-08 | Anthropic | [Unhobbling agent harnesses: 지금 모델의 발목을 잡는 하네스 안티패턴](notes/2026-12-08_anthropic_unhobbling-agent-harnesses.md) | `web-anthropic-unhobbling-agent-harnesses` | 2 |
 | 2026-12-14 | jonathannen.com | [Principles of Loop Engineering: 에이전트 루프를 만들고 시험할 때의 원칙 9개](notes/2026-12-14_jonathannen_loop-engineering.md) | `web-jonathannen-loop-engineering` | 4 |
+| 2026-12-23 | X @bcherny | [How I use Claude Code today: Claude Code 를 만든 사람의 사용법 12개](notes/2026-12-23_boris-cherny_how-i-use-claude-code.md) | `x-bcherny-how-i-use-claude-code` | 5 |
 <!-- /AUTO:sources -->
 
 ### Cards
@@ -421,6 +434,7 @@ This section is generated. It always matches the repository.
 | [작업을 하나씩 집어 주지 말고 목표로 맡긴다](cards/delegation/delegate-goal-not-task.md) | principle | medium | 2027-10-29 |
 | [워크플로우를 맡길 때 모양과 멈춤 조건을 프롬프트에 적는다](cards/delegation/name-workflow-shape-and-stop-condition.md) | pattern | short | 2027-03-11 |
 | [과제를 명사가 아니라 동사로 다시 정의하고 다른 분야의 방법을 끌어온다](cards/delegation/nouns-to-verbs.md) | pattern | medium | 2027-10-29 |
+| [최적화는 목표 숫자를 주고 닿을 때까지 재고 고치게 한다](cards/delegation/numeric-target-keep-iterating.md) | prompt | short | 2027-03-24 |
 | [역할을 씌우면 말투만 바뀐다. 전문가의 방법과 도구를 쓰게 한다](cards/delegation/role-sentence-roleplay-trap.md) | anti-pattern | short | 2027-01-29 |
 | [목표는 일부러 터무니없이 높게 잡고 해 볼 만하다고 말해 준다](cards/delegation/set-absurd-goal.md) | pattern | short | 2027-01-29 |
 | [워크플로우는 한 컨텍스트가 무너질 작업에만 쓴다. 보통 작업에는 쓰지 않는다](cards/delegation/workflow-only-when-one-context-breaks.md) | principle | medium | 2027-12-11 |
@@ -443,6 +457,7 @@ This section is generated. It always matches the repository.
 | [PR 전 셀프 리뷰가 기본적인 것을 잡고, PR 후 리뷰는 무거운 분석만 한다](cards/verification/self-review-before-pr-then-ci-review.md) | pattern | medium | 2027-12-04 |
 | [넘기기 불안하면 내 피드백과 Claude 의 피드백을 나란히 비교한다](cards/verification/side-by-side-with-claude.md) | pattern | medium | 2027-10-29 |
 | [리뷰어를 더 쌓기 전에 1차 리뷰어를 조율하고, 라운드는 앞 라운드 위에 쌓는다](cards/verification/tune-one-reviewer-before-stacking.md) | pattern | medium | 2027-12-11 |
+| [저장소마다 끝까지 실행해 보는 방법을 verify skill 로 적어 둔다](cards/verification/verify-skill-in-each-repo.md) | pattern | medium | 2027-12-24 |
 
 **Context, skills, handoff**
 
@@ -454,8 +469,10 @@ This section is generated. It always matches the repository.
 | [내가 준 피드백을 모아 규칙 목록으로 바꾸고 리뷰 입력으로 쓴다](cards/context/feedback-to-rules.md) | pattern | medium | 2027-10-29 |
 | [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md) | principle | medium | 2027-12-04 |
 | [골라 준 요약 대신 원본 데이터와 컴퓨터를 열어 준다](cards/context/open-raw-data-and-computer.md) | principle | medium | 2027-10-29 |
+| [제품 원칙, 디자인 원칙, 위협 모델을 저장소에 문서로 둔다](cards/context/principles-and-threat-model-in-repo.md) | pattern | medium | 2027-12-24 |
 | [실제 시간과 토큰 한도를 보여 주고 빨리 끝낼지 다 쓸지 말한다. 너무 작은 예산은 일을 일찍 멈추게 할 수 있다](cards/context/show-real-limits-avoid-undersized-budgets.md) | pattern | short | 2027-03-11 |
 | [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md) | principle | short | 2027-01-29 |
+| [틀린 판단을 보면 어떤 컨텍스트가 있었어야 했는지 묻고 그 도구를 준다](cards/context/wrong-call-means-missing-context.md) | principle | medium | 2027-12-24 |
 
 **HR automation cases**
 
@@ -509,6 +526,7 @@ This section is generated. It always matches the repository.
 | [루프마다 스스로 확인하는 멈춤 숫자를 두고, 손으로 끄는 방법을 따로 둔다](cards/loops/loop-pauses-on-a-number.md) | pattern | medium | 2027-12-16 |
 | [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md) | principle | medium | 2027-12-16 |
 | [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md) | principle | medium | 2027-12-16 |
+| [미루는 유지보수 일을 목록으로 만들어 주 단위 예약 작업에 맡긴다](cards/loops/weekly-maintenance-list.md) | case | short | 2027-03-24 |
 <!-- /AUTO:cards -->
 
 ### Skills
@@ -518,7 +536,10 @@ This section is generated. It always matches the repository.
 |---|---|---|
 | `/aside` | `/aside <YouTube 또는 글 링크>` | [.claude/skills/aside/SKILL.md](.claude/skills/aside/SKILL.md) |
 | `/plan-check` | `/plan-check [계획 파일 경로] 또는 비워 두면 이 대화의 가장 최근 계획` | [.claude/skills/plan-check/SKILL.md](.claude/skills/plan-check/SKILL.md) |
+| `/project-setup` | `/project-setup [비우면 3가지 모두] 또는 [원칙 / 마무리 / 검증]` | [.claude/skills/project-setup/SKILL.md](.claude/skills/project-setup/SKILL.md) |
 | `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘] 또는 [비교 + 작업 설명]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
+| `/tidy` | `/tidy [비우면 전체] 또는 [skill 이름] 또는 [지침 + 파일 경로]` | [.claude/skills/tidy/SKILL.md](.claude/skills/tidy/SKILL.md) |
+| `/verify` | `/verify` | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md) |
 <!-- /AUTO:skills -->
 
 ### Scripts
@@ -537,11 +558,9 @@ This section is generated. It always matches the repository.
 | Phase | Work |
 |---|---|
 | Phase 1, done | Source folder, conversion, first cards, `/ref`, `/aside`, docs automation |
-| 2026-12-04 to 2027-01-04 | Experiments: `/ref` in every project, usage log, in-session comparison, `/plan-check`, `ref-verifier`, log sync between machines |
-| 2027-01-04 | Count the log lines and keep or drop each experiment. The steps are in the "When to do what" section. |
-| From 2026-12-11 | The direction is narrowed to a reference library. New knowledge goes into cards, and no skill behavior is added until the 2027-01-04 decision. See [DESIGN.md](DESIGN.md) section 19.10. |
-| Not decided | What to do when the recommended prompt never wins, and a fixed task set. See [DESIGN.md](DESIGN.md) section 19.7. |
-| Dropped | Site build, daily feed collection, search server, plugin for team sharing. See [DESIGN.md](DESIGN.md) section 19.8. |
+| 2026-12-04 to 2026-12-24 | `/ref` in every project, `/plan-check`, `ref-verifier`, log sync between machines |
+| From 2026-12-24 | Shared skills for every project (`/project-setup`, `/tidy`) next to the cards. No experiment registration. See [DESIGN.md](DESIGN.md) section 19. |
+| Dropped | Site build, daily feed collection, search server, plugin for team sharing, experiment registration. See [DESIGN.md](DESIGN.md) section 19.6. |
 
 ## Known limits
 
@@ -551,10 +570,10 @@ This section is generated. It always matches the repository.
 - `raw/` is not in git. Back it up with Time Machine or a cloud drive.
 - No record yet shows that a card beats the plain prompt. As of 2026-12-09, `log.md` has no `compare` line. Since that day `/ref` does not offer the comparison by itself.
 - The in-session comparison measures only what the cards add. The same CLAUDE.md and skills load on both sides.
-- The link in the personal skills folder is confirmed on one Mac only. No official documentation sentence that guarantees it was found.
+- The link in the personal skills folder is confirmed on one Mac only. The official documentation allows it.
 - The rule against role sentences differs from Anthropic's prompting guide. It will be decided again after a comparison.
 - With several machines, `log.md` grows separately on each. The logs merge only when you run `install.py --sync`. A machine that did not pull recommends old cards.
-- The experiment end date and `review_by` warnings show only at commit time.
+- The `review_by` warnings show only at commit time.
 
 ## References
 

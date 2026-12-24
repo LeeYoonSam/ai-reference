@@ -7,7 +7,7 @@
 <!-- AUTO:stats -->
 | 원천 | 카드 | skill | 마지막 가져오기 |
 |---|---|---|---|
-| 12 | 57 (맡기는 방식 8, 검증과 리뷰 13, 컨텍스트, skill, 작업 이어 가기 8, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6, 에이전트 루프 4) | 3 | 2026-12-16 |
+| 13 | 62 (맡기는 방식 9, 검증과 리뷰 14, 컨텍스트, skill, 작업 이어 가기 10, HR 업무 자동화 사례 4, 답변 포맷 8, 에이전트 환경 6, 지식 베이스 만들기 6, 에이전트 루프 5) | 6 | 2026-12-24 |
 <!-- /AUTO:stats -->
 
 ## 이 프로젝트가 필요한 이유
@@ -32,7 +32,7 @@ PDF 를 모아 둔 폴더는 이 문제를 풀지 못한다. 사용자는 PDF �
 - **카드를 모델에게 강요하지 않는다.** 추천 프롬프트에 카드 원문을 붙이지 않는다. 낡은 지시가 새 모델을 방해할 수 있기 때문이다.
 - **기본 프롬프트와의 비교는 요청할 때 한다.** `/ref 비교 <작업>` 이 카드 없는 기본 프롬프트를 쓰고 두 결과를 비교한다. 기본 프롬프트가 같거나 낫다는 기록이 같은 카드에 2번 쌓이면, 그 카드를 재검토한다.
 - **세션 밖에서 채점한다.** 별도 세션이 결과를 검증한다. 결과를 만든 세션은 스스로 채점하지 않는다. `/ref` 의 세션 안 비교는 이 원칙보다 약하다. 같은 세션의 규칙이 양쪽에 실리기 때문이다.
-- **필요할 때만 기능을 더한다.** 새로 알게 된 것은 카드로 넣고 skill 은 키우지 않는다. 자동화, mod, plugin 은 실제 필요가 생길 때 더한다.
+- **빨리 더하고, 쓰임을 보고 고치거나 지운다.** skill, 기능, 지침은 등록 절차 없이 더한다. 고치거나 지울 것은 `/tidy` 가 보여 준다. 공통 skill 에는 절차만 두고, 프로젝트마다 다른 내용은 그 프로젝트에 둔다.
 
 ### /ref 의 두 가지 일
 
@@ -141,13 +141,13 @@ sequenceDiagram
 | `DESIGN.md` | 설계 문서. 모든 규칙의 원본이다. |
 | `CLAUDE.md` | Claude 가 이 저장소의 모든 세션에서 따르는 규칙. |
 | `index.md` | 카드마다 1줄. Claude 가 가장 먼저 읽는다. |
-| `log.md` | 추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result). |
+| `log.md` | 추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check). |
 | `notes/` | 표준 형식 요약 노트. 원천 1개당 1개. |
 | `cards/` | 카드. 파일 1개에 원칙, 패턴, 프롬프트, 사례 중 1개. |
 | `templates/` | /aside 가 쓰는 Aside 요청 템플릿. |
 | `scripts/` | 변환, 문서 자동화, 설치, 피드 확인 스크립트. |
 | `research/` | 설계의 근거가 된 딥리서치 노트와 보고서. |
-| `.claude/` | Claude Code skill(/ref, /plan-check, /aside)과 ref-verifier 에이전트. |
+| `.claude/` | Claude Code skill 과 에이전트. 아래 skill 표에 목록이 있다. |
 | `.githooks/` | git hook. pre-commit 이 문서를 다시 만들고 검사한다. |
 | `.github/` | GitHub 에서 문서 검사를 실행하는 CI workflow. |
 | `.gitignore` | raw/ 와 site/ 를 git 에서 제외한다. |
@@ -178,7 +178,7 @@ sequenceDiagram
    cd ~/Documents/ai-reference
    ```
 
-2. 설치 스크립트를 실행한다. 스크립트는 `/ref`, `/plan-check`, `ref-verifier` 에이전트를 개인 Claude 폴더에 연결하고 git hook 을 켠다. pre-commit hook 이 README 파일을 최신 상태로 유지한다.
+2. 설치 스크립트를 실행한다. 스크립트는 공통 skill 과 에이전트를 개인 Claude 폴더에 연결하고 git hook 을 켠다. pre-commit hook 이 README 파일을 최신 상태로 유지한다.
 
    ```bash
    python3 scripts/install.py
@@ -191,13 +191,13 @@ sequenceDiagram
    ```
 
 4. `raw/` 는 준비하지 않아도 된다. 원천은 가져온 기기에만 남는다. `raw/` 가 없어도 skill 과 노트의 글은 그대로 동작한다. 노트의 이미지는 보이지 않는다. 카드를 원문과 다시 대조할 때는 카드의 원문 링크를 연다.
-5. 아무 프로젝트에서나 Claude Code 새 세션을 열고 `/ref` 나 `/plan-check` 를 입력한다. `/aside` 는 이 저장소 폴더에서 연 세션에서만 쓴다.
+5. 아무 프로젝트에서나 Claude Code 새 세션을 열고 `/ref` 를 입력한다. `/aside` 는 이 저장소 폴더에서 연 세션에서만 쓴다.
 
 clone 경로는 어디든 된다. `/ref` 는 자기 파일이 들어 있는 저장소를 스스로 찾는다.
 
 ### 다른 저장소에서 skill 쓰기
 
-설치 스크립트가 `~/.claude/skills/ref`, `~/.claude/skills/plan-check`, `~/.claude/agents/ref-verifier.md` 링크를 만든다. 링크는 복사본이 아니다. 그래서 이 저장소에서 `git pull` 하면 모든 프로젝트가 다음 세션부터 새 카드를 본다. 기기가 여러 대면 기기마다 clone 하고 스크립트를 1번 실행한다.
+설치 스크립트가 `.claude/skills/` 의 skill 과 `.claude/agents/` 의 에이전트를 모두 `~/.claude` 에 연결한다. 이 저장소에서만 쓰는 `aside`, `verify`, `run-*` 는 뺀다. skill 을 더하려면 폴더를 만들고 스크립트를 실행한다. 지우려면 폴더를 지우고 스크립트를 다시 실행한다. 다른 저장소의 링크는 그대로 둔다. 링크는 복사본이 아니다. 그래서 이 저장소에서 `git pull` 하면 모든 프로젝트가 다음 세션부터 새 카드를 본다. 기기가 여러 대면 기기마다 clone 하고 스크립트를 1번 실행한다.
 
 ```bash
 python3 scripts/install.py --check        # 상태 확인
@@ -233,23 +233,21 @@ Claude 는 `index.md` 맨 위의 "어디서 시작하나" 지도를 먼저 읽�
 
 Claude 는 3가지를 돌려준다.
 
-1. 추천 프롬프트. Claude 는 작업을 측면 5개(맡기기, 컨텍스트, 검증, 결과물 형식, 작업 영역)를 틀로 삼아 index 의 카드를 하나도 빼지 않고 채점한다. 축은 영향(0~2)과 구체성(0~1)이고, 영향 2 인 카드만 쓴다. 전체는 10장 이하다. 맨 위의 지도는 점수에 들어가지 않는다. 이것은 2026-12-16 에 시작한 실험이다.
+1. 추천 프롬프트. Claude 는 작업을 측면 5개(맡기기, 컨텍스트, 검증, 결과물 형식, 작업 영역)를 틀로 삼아 index 의 카드를 하나도 빼지 않고 채점한다. 축은 영향(0~2)과 구체성(0~1)이고, 영향 2 인 카드만 쓴다. 전체는 10장 이하다. 맨 위의 지도는 점수에 들어가지 않는다.
 2. 사용한 카드의 ID 와 측면 이름, 그리고 아깝게 뺀 카드 3장 이하. 넣으라고 하면 넣는다.
-3. 작업의 결과. Claude 는 같은 턴에서 추천 프롬프트로 작업을 진행한다. 이것은 2026-12-09 에 시작한 실험이다.
+3. 작업의 결과. Claude 는 같은 턴에서 추천 프롬프트로 작업을 진행한다.
 
 작업 없이 프롬프트만 받으려면 요청에 `프롬프트만 줘` 라고 쓴다.
 
 skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자가 쓸 필요는 없다.
 
-프롬프트만 받은 뒤 같은 세션에서 조건이나 프롬프트를 더 말하면, Claude 는 `/ref` 를 다시 부르지 않아도 추천 프롬프트를 고친다. 고친 프롬프트 전체와 바뀐 곳을 보여 주고, `log.md` 에 `refine` 줄을 더한다. 작업의 종류가 바뀌었을 때만 카드를 다시 고른다. 이것은 2026-12-07 에 시작한 실험이다.
+프롬프트만 받은 뒤 같은 세션에서 조건이나 프롬프트를 더 말하면, Claude 는 `/ref` 를 다시 부르지 않아도 추천 프롬프트를 고친다. 고친 프롬프트 전체와 바뀐 곳을 보여 주고, `log.md` 에 `refine` 줄을 더한다. 작업의 종류가 바뀌었을 때만 카드를 다시 고른다.
 
 비교하려면 `/ref 비교 <작업>` 을 부른다. skill 이 추천 프롬프트와 카드 없는 기본 프롬프트를 쓰고, 각각 새 서브에이전트로 실행한다. 판정 서브에이전트 2개가 어느 프롬프트가 카드를 썼는지 모르는 채로 판정한다. 둘은 두 결과를 서로 다른 순서로 본다. 두 판정이 다르면 무승부다. 사용자가 판정을 확정하면 skill 이 `log.md` 에 `compare` 줄을 더한다. 이 비교는 결과물이 계획이나 초안 같은 글 1개인 작업에만 쓴다. 사용자가 추천 프롬프트와 자기가 쓴 프롬프트를 새 세션에서 직접 실행했으면 `/ref 비교 결과 추천 승` 처럼 알린다. skill 이 기록한다.
 
 `/ref` 는 사용자가 입력할 때만 동작한다. Claude 가 스스로 시작하지 않는다. 설치 스크립트를 실행했으면 모든 프로젝트에서 `/ref` 를 쓸 수 있다. `/aside` 는 이 저장소 폴더에서 연 세션에서만 쓴다. 설치 스크립트가 `/aside` 를 연결하지 않기 때문이다.
 
 ### 계획 점검과 결과 검증
-
-둘 다 2026-12-04 에 시작한 실험이다. `ref-verifier` 는 같은 날 1번 썼다. `/plan-check` 는 아직 쓴 기록이 없다.
 
 ```text
 /plan-check
@@ -259,6 +257,20 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 `/plan-check` 는 계획이나 위임 프롬프트를 카드에 비춰 빠진 것을 최대 5개 짚는다. 지적마다 근거 카드 ID 가 붙는다. 계획을 대신 고쳐 쓰지 않는다. 사용자가 반영할 번호를 고르면 skill 이 `log.md` 에 `plan-check` 줄을 더한다.
 
 `ref-verifier` 는 검증 에이전트다. 끝난 작업의 보고를 새 컨텍스트에서 파일, 실행 기록, 원문과 대조한다. 틀린 주장과 확인하지 못한 주장만 돌려준다. 파일을 고치지 않는다. Claude 에게 "ref-verifier 로 검증해줘" 라고 하면 된다. Claude 가 작업을 끝냈다고 보고하기 전에 스스로 부를 수도 있다. 에이전트가 `log.md` 에 `verify` 줄을 더한다.
+
+### 프로젝트 준비와 skill 정리
+
+```text
+/project-setup
+/tidy
+/tidy ref
+```
+
+`/project-setup` 은 개인 저장소에서 Claude 가 짐작하던 것을 적어 둔다. 제품 원칙과 위협 모델, 마무리 순서(검사, 커밋, push, 배포), 앱을 끝까지 실행해 보는 방법이다. 이미 있는 문서는 새로 쓰지 않고 가리킨다. 쓰기 전에 파일 목록을 보여 주고 묻는다. 팀 저장소에서는 점검 결과만 보여 준다.
+
+`/tidy` 는 개인 skill 과 에이전트가 얼마나 쓰였는지 세고, 호출 직후 사용자가 한 말을 읽는다. 유지, 수정, 숨기기, 제거의 후보를 근거와 함께 낸다. 사용자가 고른 것만 바꾼다. 기록이 완전하지 않으므로 횟수가 적다는 것만으로 지우지 않는다.
+
+둘 다 사용자가 입력할 때만 동작한다.
 
 ### 새 영상이나 글 넣기
 
@@ -298,11 +310,11 @@ skill 이 `log.md` 에 카드 ID 가 든 `recommend` 줄을 더한다. 사용자
 | 검사가 `review_by` 경고를 낼 때 | Claude 에게 그 카드를 원문과 다시 대조해 달라고 한다. 여전히 맞으면 Claude 가 `valid_as_of` 와 `review_by` 를 옮긴다. 틀리면 `status` 를 `deprecated` 로 바꾼다. |
 | `/ref` 가 `needs-review` 를 제안할 때 | 동의하면 카드가 재검토 상태가 된다. 위와 같이 원문과 다시 대조한다. |
 | 활성 카드가 100장을 넘을 때 | 검사가 실패한다. 새 카드 1장마다 기존 카드 1장을 `retired` 나 `deprecated` 로 바꾼다. 후보는 검사가 나열한다. 2026-12-16 이후 추천이 10번 이상 있었는데 한 번도 쓰이지 않은 카드다. |
-| 월 1회 | Claude Code 의 `/skill-doctor` 로 쓰지 않는 skill 을 확인한다. |
+| skill 이나 지침이 쌓였을 때 | `/tidy` 를 입력한다. Claude 가 고치거나 숨기거나 지울 후보를 근거와 함께 보여 준다. 사용자가 고른다. |
+| 개인 저장소에서 Claude 를 쓰기 시작할 때 | 그 저장소에서 `/project-setup` 을 입력한다. |
 | 주력 모델을 바꾼 날, 분기마다 | `short` 카드를 다시 비교한다. `/doctor prompt-audit` 로 낡은 지시를 찾는다. |
-| 실험 종료일(첫 판정은 2027-01-04) | 모든 기기에서 `--sync` 를 실행한다. 그다음 Claude 에게 "실험 판정해줘" 라고 한다. Claude 가 `log.md` 의 줄을 세고 실험마다 유지나 폐기를 제안한다. 사용자가 정하면 Claude 가 `experiment-result` 줄을 쓴다. 실험마다의 유지 기준은 `log.md` 의 `experiment` 줄과 `experiment-note` 줄에 있다. |
 
-검사의 경고는 커밋할 때만 보인다. 피드 확인, 월 1회 작업, 분기 작업은 알려 주는 장치가 없다.
+검사의 경고는 커밋할 때만 보인다. 피드 확인, `/tidy`, 분기 작업은 알려 주는 장치가 없다.
 
 ## 카드 형식
 
@@ -379,7 +391,7 @@ flowchart LR
 7. `index.md` 에 "어디서 시작하나" 지도가 없다. 또는 지도가 없는 카드를 가리킨다.
 8. `CLAUDE.md` 가 카드를 `@` 로 import 한다. 또는 git 이 `raw/` 의 파일을 추적한다.
 
-검사는 경고 2가지도 출력한다. `review_by` 가 지난 카드와 종료일이 지났는데 결과 줄이 없는 실험이다. 경고는 커밋을 막지 않는다.
+검사는 `review_by` 가 지난 카드를 경고로 출력한다. 경고는 커밋을 막지 않는다.
 
 6~8번은 산문 규칙을 결정적 검사로 옮긴 것이다. [DESIGN.md](DESIGN.md) 18절이 규칙과 강제 수단을 나열한다.
 
@@ -408,6 +420,7 @@ flowchart LR
 | 2026-12-08 | Anthropic | [Our PRs doubled every 45 days: 사람이 볼 변경을 결과 데이터로 정한 과정](notes/2026-12-08_anthropic_prs-doubled-code-review.md) | `web-anthropic-prs-doubled-code-review` | 1 |
 | 2026-12-08 | Anthropic | [Unhobbling agent harnesses: 지금 모델의 발목을 잡는 하네스 안티패턴](notes/2026-12-08_anthropic_unhobbling-agent-harnesses.md) | `web-anthropic-unhobbling-agent-harnesses` | 2 |
 | 2026-12-14 | jonathannen.com | [Principles of Loop Engineering: 에이전트 루프를 만들고 시험할 때의 원칙 9개](notes/2026-12-14_jonathannen_loop-engineering.md) | `web-jonathannen-loop-engineering` | 4 |
+| 2026-12-23 | X @bcherny | [How I use Claude Code today: Claude Code 를 만든 사람의 사용법 12개](notes/2026-12-23_boris-cherny_how-i-use-claude-code.md) | `x-bcherny-how-i-use-claude-code` | 5 |
 <!-- /AUTO:sources -->
 
 ### 카드
@@ -421,6 +434,7 @@ flowchart LR
 | [작업을 하나씩 집어 주지 말고 목표로 맡긴다](cards/delegation/delegate-goal-not-task.md) | principle | medium | 2027-10-29 |
 | [워크플로우를 맡길 때 모양과 멈춤 조건을 프롬프트에 적는다](cards/delegation/name-workflow-shape-and-stop-condition.md) | pattern | short | 2027-03-11 |
 | [과제를 명사가 아니라 동사로 다시 정의하고 다른 분야의 방법을 끌어온다](cards/delegation/nouns-to-verbs.md) | pattern | medium | 2027-10-29 |
+| [최적화는 목표 숫자를 주고 닿을 때까지 재고 고치게 한다](cards/delegation/numeric-target-keep-iterating.md) | prompt | short | 2027-03-24 |
 | [역할을 씌우면 말투만 바뀐다. 전문가의 방법과 도구를 쓰게 한다](cards/delegation/role-sentence-roleplay-trap.md) | anti-pattern | short | 2027-01-29 |
 | [목표는 일부러 터무니없이 높게 잡고 해 볼 만하다고 말해 준다](cards/delegation/set-absurd-goal.md) | pattern | short | 2027-01-29 |
 | [워크플로우는 한 컨텍스트가 무너질 작업에만 쓴다. 보통 작업에는 쓰지 않는다](cards/delegation/workflow-only-when-one-context-breaks.md) | principle | medium | 2027-12-11 |
@@ -443,6 +457,7 @@ flowchart LR
 | [PR 전 셀프 리뷰가 기본적인 것을 잡고, PR 후 리뷰는 무거운 분석만 한다](cards/verification/self-review-before-pr-then-ci-review.md) | pattern | medium | 2027-12-04 |
 | [넘기기 불안하면 내 피드백과 Claude 의 피드백을 나란히 비교한다](cards/verification/side-by-side-with-claude.md) | pattern | medium | 2027-10-29 |
 | [리뷰어를 더 쌓기 전에 1차 리뷰어를 조율하고, 라운드는 앞 라운드 위에 쌓는다](cards/verification/tune-one-reviewer-before-stacking.md) | pattern | medium | 2027-12-11 |
+| [저장소마다 끝까지 실행해 보는 방법을 verify skill 로 적어 둔다](cards/verification/verify-skill-in-each-repo.md) | pattern | medium | 2027-12-24 |
 
 **컨텍스트, skill, 작업 이어 가기**
 
@@ -454,8 +469,10 @@ flowchart LR
 | [내가 준 피드백을 모아 규칙 목록으로 바꾸고 리뷰 입력으로 쓴다](cards/context/feedback-to-rules.md) | pattern | medium | 2027-10-29 |
 | [하네스의 가드마다 어느 모델의 어떤 실패 때문에 넣었는지 묻고, 제거는 하나씩 잰다](cards/context/harness-guard-is-per-model.md) | principle | medium | 2027-12-04 |
 | [골라 준 요약 대신 원본 데이터와 컴퓨터를 열어 준다](cards/context/open-raw-data-and-computer.md) | principle | medium | 2027-10-29 |
+| [제품 원칙, 디자인 원칙, 위협 모델을 저장소에 문서로 둔다](cards/context/principles-and-threat-model-in-repo.md) | pattern | medium | 2027-12-24 |
 | [실제 시간과 토큰 한도를 보여 주고 빨리 끝낼지 다 쓸지 말한다. 너무 작은 예산은 일을 일찍 멈추게 할 수 있다](cards/context/show-real-limits-avoid-undersized-budgets.md) | pattern | short | 2027-03-11 |
 | [스킬은 금방 낡는다. 스킬 없는 기본 프롬프트와 비교한다](cards/context/skill-half-life-try-plain-prompt.md) | principle | short | 2027-01-29 |
+| [틀린 판단을 보면 어떤 컨텍스트가 있었어야 했는지 묻고 그 도구를 준다](cards/context/wrong-call-means-missing-context.md) | principle | medium | 2027-12-24 |
 
 **HR 업무 자동화 사례**
 
@@ -509,6 +526,7 @@ flowchart LR
 | [루프마다 스스로 확인하는 멈춤 숫자를 두고, 손으로 끄는 방법을 따로 둔다](cards/loops/loop-pauses-on-a-number.md) | pattern | medium | 2027-12-16 |
 | [루프마다 잴 수 있는 목적을 하나만 준다. 일을 덧붙인 큰 루프를 만들지 않는다](cards/loops/one-measurable-purpose-per-loop.md) | principle | medium | 2027-12-16 |
 | [루프의 출력마다 쓰는 루프를 하나만 둔다. 루프 사이의 흐름이 거꾸로 돌지 않게 한다](cards/loops/one-writer-per-loop-output.md) | principle | medium | 2027-12-16 |
+| [미루는 유지보수 일을 목록으로 만들어 주 단위 예약 작업에 맡긴다](cards/loops/weekly-maintenance-list.md) | case | short | 2027-03-24 |
 <!-- /AUTO:cards -->
 
 ### skill
@@ -518,7 +536,10 @@ flowchart LR
 |---|---|---|
 | `/aside` | `/aside <YouTube 또는 글 링크>` | [.claude/skills/aside/SKILL.md](.claude/skills/aside/SKILL.md) |
 | `/plan-check` | `/plan-check [계획 파일 경로] 또는 비워 두면 이 대화의 가장 최근 계획` | [.claude/skills/plan-check/SKILL.md](.claude/skills/plan-check/SKILL.md) |
+| `/project-setup` | `/project-setup [비우면 3가지 모두] 또는 [원칙 / 마무리 / 검증]` | [.claude/skills/project-setup/SKILL.md](.claude/skills/project-setup/SKILL.md) |
 | `/ref` | `/ref [작업 설명이나 프롬프트 초안] 또는 [찾을 말 + 카드 찾아줘] 또는 [비교 + 작업 설명]` | [.claude/skills/ref/SKILL.md](.claude/skills/ref/SKILL.md) |
+| `/tidy` | `/tidy [비우면 전체] 또는 [skill 이름] 또는 [지침 + 파일 경로]` | [.claude/skills/tidy/SKILL.md](.claude/skills/tidy/SKILL.md) |
+| `/verify` | `/verify` | [.claude/skills/verify/SKILL.md](.claude/skills/verify/SKILL.md) |
 <!-- /AUTO:skills -->
 
 ### 스크립트
@@ -537,11 +558,9 @@ flowchart LR
 | 단계 | 작업 |
 |---|---|
 | 1단계, 완료 | 원천 폴더, 변환, 첫 카드, `/ref`, `/aside`, 문서 자동화 |
-| 2026-12-04 부터 2027-01-04 | 실험: 모든 프로젝트에서 `/ref` 호출, 사용 기록, 세션 안 비교, `/plan-check`, `ref-verifier`, 기기 사이 기록 맞추기 |
-| 2027-01-04 | 기록을 세고 실험을 유지하거나 폐기한다. 하는 법은 "언제 무엇을 하나" 절에 있다. |
-| 2026-12-11 부터 | 방향을 레퍼런스로 좁혔다. 새 지식은 카드로 넣고, 2027-01-04 판정까지 skill 동작을 더하지 않는다. [DESIGN.md](DESIGN.md) 19.10절이다. |
-| 정하지 않음 | "추천 승" 이 0건일 때 할 일, 고정 과제 세트. [DESIGN.md](DESIGN.md) 19.7절이다. |
-| 내린 계획 | 사이트 빌드, 일일 피드 수집, 검색 서버, 팀 공유용 plugin. [DESIGN.md](DESIGN.md) 19.8절이다. |
+| 2026-12-04 부터 2026-12-24 | 모든 프로젝트의 `/ref`, `/plan-check`, `ref-verifier`, 기기 사이 기록 맞추기 |
+| 2026-12-24 부터 | 카드와 함께 여러 프로젝트에서 쓰는 공통 skill(`/project-setup`, `/tidy`)을 둔다. 실험 등록은 없다. [DESIGN.md](DESIGN.md) 19절이다. |
+| 내린 계획 | 사이트 빌드, 일일 피드 수집, 검색 서버, 팀 공유용 plugin, 실험 등록. [DESIGN.md](DESIGN.md) 19.6절이다. |
 
 ## 알려진 한계
 
@@ -551,10 +570,10 @@ flowchart LR
 - `raw/` 는 git 에 없다. Time Machine 이나 클라우드 드라이브로 백업한다.
 - 카드가 기본 프롬프트를 이긴다는 기록이 아직 없다. 2026-12-09 기준 `compare` 줄은 0건이다. 이날부터 `/ref` 는 비교를 먼저 안내하지 않는다.
 - 세션 안 비교는 카드가 더한 차이만 잰다. 같은 세션의 CLAUDE.md 와 skill 이 양쪽에 실린다.
-- 개인 skill 폴더의 링크 방식은 이 Mac 에서만 확인했다. 이 방식을 보장하는 공식 문서 문장은 찾지 못했다.
+- 개인 skill 폴더의 링크 방식은 이 Mac 에서만 확인했다. 공식 문서는 이 방식을 허용한다.
 - 역할 문장 금지 규칙은 Anthropic 프롬프트 가이드와 방향이 다르다. 비교한 뒤에 다시 정한다.
 - 기기가 여러 대이면 `log.md` 가 기기마다 따로 자란다. `install.py --sync` 를 실행해야 합쳐진다. pull 을 잊은 기기는 옛 카드를 추천한다.
-- 실험 종료일과 `review_by` 경고는 커밋할 때만 보인다.
+- `review_by` 경고는 커밋할 때만 보인다.
 
 ## 참고 자료
 
