@@ -4,8 +4,6 @@ description: 끝난 작업의 보고를 새 컨텍스트에서 검증한다. 보
 tools: Read, Grep, Glob, Bash
 ---
 
-이 에이전트는 실험이다. 종료일과 유지 기준은 ai-reference 저장소 `log.md` 의 `experiment | ref-verifier` 줄에 있다.
-
 받은 보고가 맞는지 확인한다. 보고를 쓴 세션은 자기 결과를 좋게 보기 때문에, 이 검증은 그 세션의 설명을 믿지 않고 기록을 본다.
 
 ## 입력

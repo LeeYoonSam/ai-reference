@@ -29,7 +29,6 @@ Checks in --check mode:
 
 Warnings (printed, never a failure, so time alone never blocks a commit):
   - An active card whose review_by date has passed.
-  - An experiment in log.md whose end date has passed with no experiment-result line.
 
 Checks 6 to 8 turn prose rules from CLAUDE.md and DESIGN.md into deterministic checks.
 Each message says what to do instead, because an agent reads the message and acts on it.
@@ -56,13 +55,13 @@ LAYOUT = {
     "DESIGN.md": ("Design document. The source of truth for all rules.", "설계 문서. 모든 규칙의 원본이다."),
     "CLAUDE.md": ("Rules Claude follows in every session in this repository.", "Claude 가 이 저장소의 모든 세션에서 따르는 규칙."),
     "index.md": ("One line per card. Claude reads this first.", "카드마다 1줄. Claude 가 가장 먼저 읽는다."),
-    "log.md": ("Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result).", "추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check, experiment, experiment-note, experiment-result)."),
+    "log.md": ("Append-only work log (requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check).", "추가만 하는 작업 기록(requested, ingested, verified, researched, recommend, refine, compare, plan-check, verify, feed-check)."),
     "notes": ("Normalized notes. One per source.", "표준 형식 요약 노트. 원천 1개당 1개."),
     "cards": ("Cards. One principle, pattern, prompt, or case per file.", "카드. 파일 1개에 원칙, 패턴, 프롬프트, 사례 중 1개."),
     "templates": ("Aside request templates used by /aside.", "/aside 가 쓰는 Aside 요청 템플릿."),
     "scripts": ("Conversion, documentation, install, and feed-check scripts.", "변환, 문서 자동화, 설치, 피드 확인 스크립트."),
     "research": ("Deep-research notes and reports behind the design.", "설계의 근거가 된 딥리서치 노트와 보고서."),
-    ".claude": ("Claude Code skills (/ref, /plan-check, /aside) and the ref-verifier agent.", "Claude Code skill(/ref, /plan-check, /aside)과 ref-verifier 에이전트."),
+    ".claude": ("Claude Code skills and agents. The Skills table below lists them.", "Claude Code skill 과 에이전트. 아래 skill 표에 목록이 있다."),
     ".githooks": ("Git hooks. pre-commit regenerates and checks the docs.", "git hook. pre-commit 이 문서를 다시 만들고 검사한다."),
     ".github": ("CI workflow that runs the docs check on GitHub.", "GitHub 에서 문서 검사를 실행하는 CI workflow."),
     ".gitignore": ("Keeps raw/ and site/ out of git.", "raw/ 와 site/ 를 git 에서 제외한다."),
@@ -70,7 +69,7 @@ LAYOUT = {
     "raw": ("Local only. Original PDF, HTML, transcripts, images. Not in git.", "로컬 전용. 원본 PDF, HTML, 자막, 이미지. git 에 없다."),
     "site": ("Local only. Generated web pages. The plan was dropped on 2026-12-04. Not in git.", "로컬 전용. 생성된 웹페이지. 2026-12-04 에 계획을 내렸다. git 에 없다."),
 }
-SKIP_ENTRIES = {".git", ".DS_Store", "__pycache__", ".venv"}
+SKIP_ENTRIES = {".git", ".DS_Store", "__pycache__", ".venv", ".wf"}
 LOCAL_ONLY = {"raw"}
 
 CATEGORY = {
@@ -485,25 +484,6 @@ def overdue_cards() -> list[str]:
     ]
 
 
-EXPERIMENT = re.compile(r"^(\d{4}-\d{2}-\d{2}) experiment \| ([^|]+?) \| [^|]*\| (\d{4}-\d{2}-\d{2}) \|")
-EXPERIMENT_RESULT = re.compile(r"^\d{4}-\d{2}-\d{2} experiment-result \| ([^|]+?) \|")
-
-
-def overdue_experiments() -> list[str]:
-    """Experiments in log.md whose end date has passed with no experiment-result line. A warning, not a failure."""
-    log = ROOT / "log.md"
-    if not log.exists():
-        return []
-    today = date.today().isoformat()
-    lines = log.read_text(encoding="utf-8").splitlines()
-    closed = {m.group(1) for m in map(EXPERIMENT_RESULT.match, lines) if m}
-    return [
-        f"log.md: experiment '{m.group(2)}' ended on {m.group(3)} with no result. Count its metric, then add an experiment-result line (keep or drop, with the reason)."
-        for m in map(EXPERIMENT.match, lines)
-        if m and m.group(3) < today and m.group(2) not in closed
-    ]
-
-
 def main() -> int:
     check_only = "--check" in sys.argv[1:]
     texts = {}
@@ -520,7 +500,7 @@ def main() -> int:
     if not check_only:
         return 0
     problems = check(texts)
-    for w in overdue_cards() + overdue_experiments():
+    for w in overdue_cards():
         print(f"docs check: warning: {w}", file=sys.stderr)
     for p in problems:
         print(f"docs check: {p}", file=sys.stderr)
